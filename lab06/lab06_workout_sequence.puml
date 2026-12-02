@@ -1,0 +1,74 @@
+@startuml
+title B — UC07: підходи, пауза та завершення Workout
+autonumber
+skinparam sequenceMessageAlign center
+actor "Зареєстрований користувач" as Member
+participant "workout : Workout" as Workout
+participant "day : WorkoutDay" as Day
+
+note over Member, Day
+  Передумова: Workout створений у Planned,
+  basedOn = day належить плану цього користувача.
+  Перевірку сесії та створення запису винесено за межі фрагмента.
+end note
+
+Member -> Workout : start()
+activate Workout
+Workout -> Day : validate()
+activate Day
+Day --> Workout : validDay : Boolean
+deactivate Day
+alt validDay = true
+  note over Workout : InProgress / AwaitingFirstSet; startedAt задано один раз.
+  Workout --> Member : void / тренування почалося
+else validDay = false
+  Workout --> Member : відмова; стан Planned збережено
+end
+deactivate Workout
+
+loop поки status = InProgress і користувач записує підходи
+  Member -> Workout : addSet(exercise, repetitions, weightKg)
+  activate Workout
+  alt validSet = true
+    note over Workout
+      Перший підхід: AwaitingFirstSet -> RecordingSets.
+      Наступні підходи: внутрішній перехід RecordingSets.
+    end note
+    Workout --> Member : set : WorkoutSet
+  else validSet = false
+    Workout --> Member : помилка даних; стан і sets не змінено
+  end
+  deactivate Workout
+
+  opt користувач обрав паузу
+    Member -> Workout : pause()
+    activate Workout
+    Workout --> Member : void / Paused; підстан збережено в історії
+    deactivate Workout
+    opt користувач обрав продовження
+      Member -> Workout : resume()
+      activate Workout
+      Workout --> Member : void / попередній підстан InProgress
+      deactivate Workout
+    end
+  end
+end
+
+Member -> Workout : complete()
+activate Workout
+alt status = InProgress та sets не порожня
+  Workout -> Workout : validate()
+  activate Workout
+  Workout --> Workout : validWorkout : Boolean
+  deactivate Workout
+  alt validWorkout = true
+    note over Workout : Completed; endedAt задано; машина станів завершується.
+    Workout --> Member : void / завершено
+  else validWorkout = false
+    Workout --> Member : відмова; виправити дані без зміни стану
+  end
+else status = Paused або Planned або sets порожня
+  Workout --> Member : відмова; complete() у цьому стані недопустиме
+end
+deactivate Workout
+@enduml

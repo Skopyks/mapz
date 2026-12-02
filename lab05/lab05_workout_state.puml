@@ -1,0 +1,67 @@
+@startuml
+title Фітнес-помічник — життєвий цикл Workout
+hide empty description
+skinparam shadowing false
+
+state "Заплановано\nPlanned" as Planned
+state "Пауза\nPaused" as Paused
+state "Завершено\nCompleted" as Completed
+state "Скасовано\nCancelled" as Cancelled
+
+[*] --> Planned
+Planned : entry / status = WorkoutStatus.Planned
+Planned : entry / startedAt = null; endedAt = null
+Planned --> InProgress : start() [basedOn.validate()] / startedAt = now
+Planned --> Cancelled : cancel()
+
+state "Виконується\nInProgress" as InProgress {
+  state "Очікування першого підходу\nAwaitingFirstSet" as AwaitingFirstSet
+  state "Запис підходів\nRecordingSets" as RecordingSets
+  state WorkoutHistory <<history>>
+
+  [*] --> AwaitingFirstSet
+  WorkoutHistory --> AwaitingFirstSet
+
+  AwaitingFirstSet --> RecordingSets : addSet(exercise, repetitions, weightKg)\n[validSet] / sets = sets + newSet
+  RecordingSets : addSet(exercise, repetitions, weightKg) [validSet] / sets = sets + newSet
+}
+
+InProgress : entry / status = WorkoutStatus.InProgress
+InProgress --> Paused : pause()
+Paused : entry / status = WorkoutStatus.Paused
+Paused --> WorkoutHistory : resume()
+InProgress --> Cancelled : cancel()
+Paused --> Cancelled : cancel()
+
+RecordingSets --> Completed : complete()\n[sets->notEmpty() and validate()]
+
+Completed : entry / status = WorkoutStatus.Completed; endedAt = now
+Cancelled : entry / status = WorkoutStatus.Cancelled; endedAt = now
+Completed --> [*]
+Cancelled --> [*]
+
+note right of RecordingSets
+  addSet is an INTERNAL transition:
+  it does not exit or re-enter this state.
+  newSet is the WorkoutSet created by addSet.
+end note
+
+note bottom of InProgress
+  validSet:
+  repetitions > 0, weightKg >= 0,
+  exercise belongs to the selected WorkoutDay.
+  Both substates have status = InProgress.
+end note
+
+note bottom of Paused
+  No addSet() or complete() transition.
+  resume() restores the last active substate.
+  startedAt and existing sets are preserved.
+end note
+
+note bottom of Completed
+  Terminal business state.
+  No resume(), cancel() or addSet() transition.
+  The final pseudostate does not delete the record.
+end note
+@enduml

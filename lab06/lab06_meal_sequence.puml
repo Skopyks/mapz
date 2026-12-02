@@ -1,0 +1,118 @@
+@startuml
+title A — UC08: додавання їжі та повторні спроби
+autonumber
+skinparam sequenceMessageAlign center
+actor "Зареєстрований користувач" as Member
+participant "user : User" as User
+participant "meal : Meal" as Meal
+participant "recognition : FoodRecognitionService" as Recognition
+
+note over Member, Meal
+  Передумова: користувач авторизований;
+  незбережений Meal уже створений для обраної дати й типу.
+end note
+
+create participant "edit : MealEntrySession" as Session
+Member -> Session : initialize(user, meal)
+activate Session
+par незалежне читання підсумку дня
+  Session -> User : getProgress(date, date)
+  activate User
+  User --> Session : progress : ProgressSummary
+  deactivate User
+else незалежне читання опису чернетки
+  Session -> Meal : describe()
+  activate Meal
+  Meal --> Session : description : String
+  deactivate Meal
+end
+Session --> Member : void / форму підготовлено
+deactivate Session
+
+loop поки !recorded і користувач продовжує редагування
+  alt обрано фотографію
+    Member -> Session : requestPhoto(image)
+    activate Session
+    Session ->> Recognition : requestRecognition(requestId, image, edit)
+    activate Recognition
+    Session --> Member : void / запит поставлено в обробку
+    deactivate Session
+
+    ref over Session, Recognition
+      R01 — оброблення вже надісланого запиту
+      lab06_photo_recognition.puml
+    end ref
+    deactivate Recognition
+
+    opt результат отримано і користувач підтвердив продукт та масу
+      Member -> Session : confirmSuggestion(suggestion, product, mass)
+      activate Session
+      Session -> Meal : addRecognizedItem(suggestion, product, mass)
+      activate Meal
+      Meal --> Session : item : MealItem
+      deactivate Meal
+      Session --> Member : void
+      deactivate Session
+    end
+  else обрано ручне введення
+    Member -> Session : addManualItem(product, mass)
+    activate Session
+    alt mass > 0 та харчова цінність визначена
+      Session -> Meal : addItem(product, mass)
+      activate Meal
+      Meal --> Session : item : MealItem
+      deactivate Meal
+    else некоректні дані
+      note over Session : Позицію не створено; показано причину помилки.
+    end
+    Session --> Member : void / результат редагування
+    deactivate Session
+  end
+
+  Member -> Session : submit()
+  activate Session
+  Session -> Meal : validate()
+  activate Meal
+  Meal --> Session : valid : Boolean
+  deactivate Meal
+  alt valid = true
+    Session -> Meal : calculateNutrition()
+    activate Meal
+    Meal --> Session : totals : NutritionTotals
+    deactivate Meal
+    Session -> User : recordMeal(meal)
+    activate User
+    alt транзакція завершилася успішно
+      User --> Session : void
+    else транзакцію відхилено або відкочено
+      User --> Session : виняток збереження
+    end
+    deactivate User
+    alt запис підтверджено
+      note over Session : recorded = true
+      Session --> Member : true
+    else запис не відбувся
+      Session --> Member : false / дані залишено у формі
+    end
+  else valid = false
+    Session --> Member : false / виправити дані
+  end
+  deactivate Session
+end
+
+Member -> Session : close()
+activate Session
+opt requestId ще зареєстрований
+  Session -> Recognition : cancelRecognition(requestId)
+  activate Recognition
+  Recognition --> Session : void
+  deactivate Recognition
+end
+Session --> Member : void
+deactivate Session
+destroy Session
+note over User, Meal
+  Закрито лише тимчасову сесію редагування.
+  Збережений Meal і його MealItem не знищуються.
+end note
+@enduml

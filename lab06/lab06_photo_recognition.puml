@@ -1,0 +1,55 @@
+@startuml
+title R01 — оброблення запиту розпізнавання фото
+autonumber
+skinparam sequenceMessageAlign center
+participant "edit : MealEntrySession" as Session
+participant "recognition : FoodRecognitionService" as Recognition
+participant "FoodAI : FoodAIEndpoint\n(зовнішній контракт)" as Provider
+
+note over Session, Recognition
+  Вхід: requestRecognition(requestId, image, edit)
+  уже доставлено асинхронно у сценарії A.
+  Це продовження того самого виклику, не повторний запит.
+end note
+
+activate Recognition
+Recognition -> Recognition : recognize(image)
+activate Recognition
+Recognition -> Provider : recognize(image)
+activate Provider
+alt відповідь містить коректні припущення
+  Provider --> Recognition : suggestions : List<FoodSuggestion>
+else помилка виклику зовнішнього контракту
+  Provider --> Recognition : виняток провайдера або транспорту
+end
+deactivate Provider
+Recognition --> Recognition : suggestions або виняток
+deactivate Recognition
+
+alt requestId зареєстрований та сесію не закрито
+  alt recognize() завершився успішно
+    Recognition ->> Session : acceptRecognition(requestId, suggestions)
+    activate Session
+    note over Session
+      Перевірити requestId і підготувати припущення для користувача.
+      MealItem ще не створюються.
+    end note
+    deactivate Session
+  else recognize() завершився помилкою або тайм-аутом
+    Recognition ->> Session : failRecognition(requestId, reason)
+    activate Session
+    note over Session : Зняти очікування; запропонувати ручне введення.
+    deactivate Session
+  end
+else запит скасовано або результат застарів
+  note over Recognition : Відкинути результат без callback до закритої сесії.
+end
+
+note over Recognition
+  Вилучити завершений requestId з pendingRequests.
+  Тайм-аут задає timeoutSeconds локального шлюзу.
+  Зовнішня активація описує час мережевого виклику,
+  а не повний час роботи віддаленого сервера.
+end note
+deactivate Recognition
+@enduml

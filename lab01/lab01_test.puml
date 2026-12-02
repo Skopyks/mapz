@@ -1,0 +1,15 @@
+@startuml
+class User {
+    -id : int
+    -name : String
+    +createWorkout() : Workout
+}
+
+class Workout {
+    -id : int
+    -title : String
+    +complete() : void
+}
+
+User "1" --> "0..*" Workout : records
+@enduml

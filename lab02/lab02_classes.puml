@@ -1,0 +1,315 @@
+@startuml
+title Fitness Assistant - Class Model
+top to bottom direction
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam linetype polyline
+skinparam nodesep 45
+skinparam ranksep 70
+hide empty members
+
+package Accounts {
+  class User {
+    -id : UUID
+    -name : String
+    -email : String
+    -passwordHash : String
+    -role : UserRole
+    -active : Boolean
+    --
+    +{static} register(name : String, email : String, password : String) : User
+    +{static} authenticate(email : String, password : String) : Optional<User>
+    +updateProfile(profile : FitnessProfile) : void
+    +createWorkoutPlan(title : String, days : List<WorkoutDay>) : WorkoutPlan
+    +startWorkout(day : WorkoutDay, date : Date) : Workout
+    +recordMeal(meal : Meal) : void
+    +getProgress(from : Date, to : Date) : ProgressSummary
+  }
+
+  class FitnessProfile {
+    -heightCm : Decimal
+    -weightKg : Decimal
+    -birthDate : Date
+    -goal : FitnessGoal
+    -activityFactor : Decimal
+    -dailyTarget : NutritionTotals
+    --
+    +updateMeasurements(heightCm : Decimal, weightKg : Decimal) : void
+    +setGoal(goal : FitnessGoal) : void
+    +calculateDailyTarget() : NutritionTotals
+    +validate() : Boolean
+  }
+
+}
+
+package Training {
+  class ExerciseCatalog {
+    -id : UUID
+    -title : String
+    -updatedAt : DateTime
+    --
+    +search(query : String) : List<Exercise>
+    +addExercise(exercise : Exercise, actor : User) : void
+    +updateExercise(exercise : Exercise, actor : User) : void
+    +deactivateExercise(exerciseId : UUID, actor : User) : void
+  }
+
+  class Exercise {
+    -id : UUID
+    -name : String
+    -muscleGroup : String
+    -equipment : String
+    -active : Boolean
+    --
+    +updateDetails(name : String, muscleGroup : String, equipment : String) : void
+    +deactivate() : void
+  }
+
+  class WorkoutPlan {
+    -id : UUID
+    -title : String
+    -createdAt : DateTime
+    -archived : Boolean
+    --
+    +rename(title : String) : void
+    +addDay(day : WorkoutDay) : void
+    +archive() : void
+    +validate() : Boolean
+  }
+
+  class WorkoutDay {
+    -id : UUID
+    -title : String
+    -dayNumber : Int
+    --
+    +addExercise(exercise : Exercise, sets : Int, repetitions : Int, restSeconds : Int) : PlannedExercise
+    +removeExercise(plannedExerciseId : UUID) : void
+    +validate() : Boolean
+  }
+
+  class PlannedExercise {
+    -id : UUID
+    -sets : Int
+    -repetitions : Int
+    -restSeconds : Int
+    --
+    +updateTargets(sets : Int, repetitions : Int, restSeconds : Int) : void
+    +validate() : Boolean
+  }
+
+}
+
+package Tracking {
+  abstract class TrackedEntry {
+    #id : UUID
+    #createdAt : DateTime
+    #note : String
+    --
+    +{abstract} validate() : Boolean
+    +{abstract} describe() : String
+  }
+
+  class Workout {
+    -performedOn : Date
+    -status : WorkoutStatus
+    -startedAt : Optional<DateTime>
+    -endedAt : Optional<DateTime>
+    --
+    +start() : void
+    +pause() : void
+    +resume() : void
+    +complete() : void
+    +cancel() : void
+    +addSet(exercise : Exercise, repetitions : Int, weightKg : Decimal) : WorkoutSet
+    +validate() : Boolean
+    +describe() : String
+  }
+
+  class WorkoutSet {
+    -id : UUID
+    -repetitions : Int
+    -weightKg : Decimal
+    -performedAt : DateTime
+    --
+    +updateResult(repetitions : Int, weightKg : Decimal) : void
+    +calculateVolume() : Decimal
+    +validate() : Boolean
+  }
+
+  class ProgressSummary {
+    -periodStart : Date
+    -periodEnd : Date
+    -completedWorkouts : Int
+    -totalVolumeKg : Decimal
+    -dailyNutrition : Map<Date, NutritionTotals>
+    --
+    +refresh(workouts : List<Workout>, meals : List<Meal>) : void
+    +averageDailyCalories() : Decimal
+  }
+
+}
+
+package Nutrition {
+  class Meal {
+    -consumedOn : Date
+    -mealType : MealType
+    -photoUsed : Boolean
+    --
+    +addItem(product : FoodProduct, massGrams : Decimal) : MealItem
+    +addRecognizedItem(suggestion : FoodSuggestion, product : FoodProduct, confirmedMassGrams : Decimal) : MealItem
+    +removeItem(itemId : UUID) : void
+    +calculateNutrition() : NutritionTotals
+    +hasValidNutrition() : Boolean
+    +validate() : Boolean
+    +describe() : String
+  }
+
+  class MealItem {
+    -id : UUID
+    -massGrams : Decimal
+    -productNameSnapshot : String
+    -per100gSnapshot : NutritionTotals
+    --
+    +updateMass(massGrams : Decimal) : void
+    +calculateNutrition() : NutritionTotals
+    +hasValidNutrition() : Boolean
+  }
+
+  class FoodProduct {
+    -id : UUID
+    -name : String
+    -per100g : NutritionTotals
+    -custom : Boolean
+    --
+    +updateNutrition(per100g : NutritionTotals) : void
+    +nutritionFor(massGrams : Decimal) : NutritionTotals
+  }
+
+  class NutritionTotals <<value object>> {
+    -caloriesKcal : Decimal
+    -proteinG : Decimal
+    -fatG : Decimal
+    -carbsG : Decimal
+    --
+    +add(other : NutritionTotals) : NutritionTotals
+    +scale(factor : Decimal) : NutritionTotals
+    +isNonNegative() : Boolean
+  }
+
+  interface NutritionCalculable {
+    +calculateNutrition() : NutritionTotals
+    +hasValidNutrition() : Boolean
+  }
+}
+
+package Integration {
+  class FoodRecognitionService <<gateway>> {
+    -providerName : String
+    -endpointUrl : String
+    -timeoutSeconds : Int
+    -pendingRequests : Map<UUID, MealEntrySession>
+    --
+    +recognize(image : Binary) : List<FoodSuggestion>
+    +isAvailable() : Boolean
+    +requestRecognition(requestId : UUID, image : Binary, replyTo : MealEntrySession) : void
+    +cancelRecognition(requestId : UUID) : void
+  }
+
+  class FoodSuggestion {
+    -productName : String
+    -estimatedMassGrams : Decimal
+    -confidence : Decimal
+    --
+    +correct(productName : String, massGrams : Decimal) : void
+    +validate() : Boolean
+  }
+
+}
+
+package Application {
+  class MealEntrySession <<control>> {
+    -id : UUID
+    -requestId : Optional<UUID>
+    -recorded : Boolean
+    -closed : Boolean
+    --
+    +initialize(user : User, meal : Meal) : void
+    +addManualItem(product : FoodProduct, massGrams : Decimal) : void
+    +requestPhoto(image : Binary) : void
+    +acceptRecognition(requestId : UUID, suggestions : List<FoodSuggestion>) : void
+    +failRecognition(requestId : UUID, reason : String) : void
+    +confirmSuggestion(suggestion : FoodSuggestion, product : FoodProduct, massGrams : Decimal) : void
+    +submit() : Boolean
+    +close() : void
+  }
+}
+
+interface FoodAIEndpoint <<external>> {
+  +recognize(image : Binary) : List<FoodSuggestion>
+  +isAvailable() : Boolean
+}
+
+package Types {
+  enum UserRole {
+    Member
+    Admin
+  }
+  enum FitnessGoal {
+    LoseWeight
+    MaintainWeight
+    GainMuscle
+  }
+  enum WorkoutStatus {
+    Planned
+    InProgress
+    Paused
+    Completed
+    Cancelled
+  }
+  enum MealType {
+    Breakfast
+    Lunch
+    Dinner
+    Snack
+  }
+}
+
+User "1" *-- "0..1" FitnessProfile : profile
+User "1" -- "0..*" WorkoutPlan : owns
+WorkoutPlan "1" *-- "1..*" WorkoutDay : days
+WorkoutDay "1" *-- "1..*" PlannedExercise : plannedExercises
+PlannedExercise "0..*" --> "1" Exercise : exercise
+ExerciseCatalog "0..1" o-- "0..*" Exercise : lists
+User "1" -- "0..*" TrackedEntry : records
+Workout "0..*" --> "1" WorkoutDay : basedOn
+Workout "1" *-- "0..*" WorkoutSet : sets
+WorkoutSet "0..*" --> "1" Exercise : exercise
+Meal "1" *-- "0..*" MealItem : items
+MealItem "0..*" --> "1" FoodProduct : product
+TrackedEntry <|-- Workout
+TrackedEntry <|-- Meal
+NutritionCalculable <|.. Meal
+NutritionCalculable <|.. MealItem
+User ..> ProgressSummary : getProgress()
+Meal ..> FoodSuggestion : confirmed input
+FoodRecognitionService ..> FoodSuggestion : returns
+NutritionCalculable ..> NutritionTotals : returns
+MealEntrySession "0..*" --> "1" User : owner
+MealEntrySession "0..1" --> "1" Meal : draft
+MealEntrySession ..> FoodRecognitionService : async recognition
+FoodRecognitionService ..> FoodAIEndpoint : external API
+FoodRecognitionService ..> MealEntrySession : correlated callback
+
+note bottom of Workout
+  Completed requires at least one valid set.
+  basedOn belongs to the same user's plan.
+  Referenced days are archived, not deleted.
+end note
+
+note bottom of Meal
+  recordMeal() requires a nonempty valid meal.
+  Photo suggestions require user confirmation.
+  MealItem keeps a nutrition snapshot.
+end note
+@enduml

@@ -1,0 +1,52 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+actor "Відвідувач" as Visitor
+actor "Зареєстрований\nкористувач" as Member
+actor "Адміністратор" as Admin
+actor "Сервіс розпізнавання\nїжі (ШІ)" as FoodAI
+
+Visitor <|-- Member
+
+rectangle "Фітнес-помічник" {
+    usecase "UC01 Зареєструватися" as UC01
+    usecase "UC02 Увійти в систему" as UC02
+    usecase "UC03 Переглянути\nкаталог вправ" as UC03
+    usecase "UC04 Оновити профіль\nі фітнес-ціль" as UC04
+    usecase "UC05 Розрахувати\nдобову норму КБЖУ" as UC05
+    usecase "UC06 Скласти\nплан тренувань" as UC06
+    usecase "UC07 Записати результати\nтренування" as UC07
+    usecase "UC08 Додати прийом їжі\nдо щоденника" as UC08
+    usecase "UC09 Розрахувати КБЖУ\nприйому їжі" as UC09
+    usecase "UC10 Розпізнати їжу\nза фотографією" as UC10
+    usecase "UC11 Переглянути\nпрогрес" as UC11
+    usecase "UC12 Керувати\nкаталогом вправ" as UC12
+}
+
+Visitor -- UC01
+Visitor -- UC02
+Visitor -- UC03
+
+Member -- UC04
+Member -- UC05
+Member -- UC06
+Member -- UC07
+Member -- UC08
+Member -- UC10
+Member -- UC11
+
+Admin -- UC12
+FoodAI -- UC10
+
+UC08 .> UC09 : <<include>>
+UC10 .> UC08 : <<extend>>\n[користувач обрав фото]
+
+note bottom of UC08
+  Точка розширення: введення продуктів.
+  За замовчуванням — ручне введення.
+  Після розпізнавання фото користувач
+  перевіряє продукти та їхню масу.
+end note
+@enduml

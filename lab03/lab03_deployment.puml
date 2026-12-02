@@ -1,0 +1,56 @@
+@startuml
+title Fitness Assistant - Planned Deployment
+left to right direction
+skinparam shadowing false
+
+node "Client device" as ClientNode <<device>> {
+  node "Web browser" as Browser <<executionEnvironment>> {
+    artifact "frontend-bundle.js\n(downloaded copy)" as BrowserBundle
+  }
+}
+
+node "Web server" as WebNode <<server>> {
+  artifact "frontend-bundle.js\n(static source)" as StaticBundle
+  artifact "index.html" as IndexPage
+  artifact "nginx.conf" as NginxConfig
+}
+
+node "Application server" as AppNode <<server>> {
+  node "Application container" as AppRuntime <<executionEnvironment>> {
+    artifact "fitness-api:lab03\n(container image)" as ApiImage
+  }
+}
+
+node "Database server" as DbNode <<server>> {
+  node "PostgreSQL" as PgRuntime <<executionEnvironment>> {
+    artifact "fitness-schema.sql" as SchemaArtifact
+    artifact "fitness-db\n(persistent data)" as DbData
+  }
+}
+
+node "FoodAI provider" as FoodAINode <<external>> {
+  artifact "recognition-api\n(provider deployment)" as FoodAIArtifact
+}
+
+ClientNode -- WebNode : HTTPS / TCP 443\nstatic files and API requests
+WebNode -- AppNode : HTTPS / TCP 8443\nREST / JSON; multipart photo
+AppNode -- DbNode : PostgreSQL protocol over TLS\nTCP 5432
+AppNode -- FoodAINode : HTTPS / TCP 443\nrecognition API
+
+note bottom of ApiImage
+  AccountsModule, TrainingModule,
+  NutritionModule, ProgressModule,
+  PersistenceModule, FoodAIGateway,
+  DomainKernel are packaged together.
+end note
+
+note bottom of WebNode
+  Nginx serves the frontend and proxies /api.
+  WebClient executes in the user's browser.
+end note
+
+note bottom of FoodAINode
+  External provider owns this deployment.
+  No API keys are stored in the browser bundle.
+end note
+@enduml

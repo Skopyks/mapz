@@ -1,0 +1,66 @@
+@startuml
+title Fitness Assistant - Breakfast Snapshot
+left to right direction
+skinparam shadowing false
+
+object "<u>member1 : User</u>" as member1 {
+  id = "11111111-1111-4111-8111-111111111111"
+  name = "Demo Athlete"
+  email = "athlete@example.net"
+  role = UserRole.Member
+  active = true
+}
+
+object "<u>breakfast1 : Meal</u>" as breakfast1 {
+  id = "22222222-2222-4222-8222-222222222222"
+  createdAt = "2026-12-01T08:15:00+01:00"
+  note = "Breakfast after morning walk"
+  consumedOn = "2026-12-01"
+  mealType = MealType.Breakfast
+  photoUsed = false
+}
+
+object "<u>oatsItem1 : MealItem</u>" as oatsItem1 {
+  id = "33333333-3333-4333-8333-333333333333"
+  massGrams = 80.0
+  productNameSnapshot = "Oat flakes"
+  per100gSnapshot = snapshotNutrition
+}
+
+object "<u>oats1 : FoodProduct</u>" as oats1 {
+  id = "44444444-4444-4444-8444-444444444444"
+  name = "Oat flakes"
+  per100g = productNutrition
+  custom = false
+}
+
+object "<u>productNutrition : NutritionTotals</u>" as productNutrition {
+  caloriesKcal = 360.0
+  proteinG = 12.0
+  fatG = 8.0
+  carbsG = 60.0
+}
+
+object "<u>snapshotNutrition : NutritionTotals</u>" as snapshotNutrition {
+  caloriesKcal = 360.0
+  proteinG = 12.0
+  fatG = 8.0
+  carbsG = 60.0
+}
+
+member1 -- breakfast1 : records
+breakfast1 -- oatsItem1 : items
+oatsItem1 -- oats1 : product
+
+note bottom of oatsItem1
+  Snapshot copy equals productNutrition at creation.
+  80 g gives 288 kcal, 9.6 g protein,
+  6.4 g fat and 48 g carbs.
+  NutritionTotals references are shown in slots.
+end note
+
+note bottom of member1
+  Partial view of User: passwordHash is omitted.
+  This is a hypothetical example.
+end note
+@enduml

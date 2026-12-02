@@ -1,0 +1,57 @@
+@startuml
+title Fitness Assistant - Component Model
+left to right direction
+skinparam shadowing false
+skinparam componentStyle uml2
+
+package "Fitness Assistant" {
+  component "WebClient" as WebClient
+  component "AccountsModule" as AccountsModule
+  component "TrainingModule" as TrainingModule
+  component "NutritionModule" as NutritionModule
+  component "ProgressModule" as ProgressModule
+  component "PersistenceModule" as PersistenceModule
+  component "FoodAIGateway" as FoodAIGateway
+  component "DomainKernel" as DomainKernel
+  interface "IDomainTypes" as IDomainTypes
+}
+component "FoodAI" as FoodAI <<external>>
+
+AccountsModule -0)- WebClient : IAccounts
+TrainingModule -0)- WebClient : ITraining
+NutritionModule -0)- WebClient : INutrition
+ProgressModule -0)- WebClient : IProgress
+AccountsModule -0)- TrainingModule : IAccounts
+AccountsModule -0)- NutritionModule : IAccounts
+AccountsModule -0)- ProgressModule : IAccounts
+
+PersistenceModule -0)- AccountsModule : IStorage
+PersistenceModule -0)- TrainingModule : IStorage
+PersistenceModule -0)- NutritionModule : IStorage
+PersistenceModule -0)- ProgressModule : IStorage
+
+FoodAIGateway -0)- NutritionModule : IFoodRecognition
+FoodAI -0)- FoodAIGateway : IFoodAI
+
+DomainKernel -- IDomainTypes
+AccountsModule ..> IDomainTypes : <<use>>
+TrainingModule ..> IDomainTypes : <<use>>
+NutritionModule ..> IDomainTypes : <<use>>
+ProgressModule ..> IDomainTypes : <<use>>
+
+note bottom of PersistenceModule
+  Application modules use storage contracts.
+  Browser has no direct database access.
+end note
+
+note bottom of DomainKernel
+  Shared domain types and contracts.
+  These dependencies are library imports.
+end note
+
+legend bottom
+  A -0)- B : IX
+  A provides IX; B requires IX.
+  Components are logical modules, not separate servers.
+endlegend
+@enduml
