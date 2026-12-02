@@ -1,0 +1,293 @@
+<alloy builddate="2025-01-09T08:17:18.350Z">
+
+<instance bitwidth="4" maxseq="2" mintrace="1" maxtrace="8" command="Run ReachRecordingSets for 2 but 4 int 8 steps, exactly 1 Workout, exactly 2 WorkoutSet, exactly 1 WorkoutDay, exactly 1 Exercise expect 1" filename="" tracelength="3" looplength="1">
+
+<sig label="seq/Int" ID="0" parentID="1" builtin="yes">
+</sig>
+
+<sig label="Int" ID="1" parentID="2" builtin="yes">
+</sig>
+
+<sig label="String" ID="3" parentID="2" builtin="yes">
+</sig>
+
+<sig label="this/Planned" ID="4" parentID="5" one="yes">
+   <atom label="Planned$0"/>
+</sig>
+
+<sig label="this/InProgress" ID="6" parentID="5" one="yes">
+   <atom label="InProgress$0"/>
+</sig>
+
+<sig label="this/Paused" ID="7" parentID="5" one="yes">
+   <atom label="Paused$0"/>
+</sig>
+
+<sig label="this/Completed" ID="8" parentID="5" one="yes">
+   <atom label="Completed$0"/>
+</sig>
+
+<sig label="this/Cancelled" ID="9" parentID="5" one="yes">
+   <atom label="Cancelled$0"/>
+</sig>
+
+<sig label="this/Status" ID="5" parentID="2" abstract="yes">
+</sig>
+
+<sig label="this/Exercise" ID="10" parentID="2">
+   <atom label="Exercise$0"/>
+</sig>
+
+<sig label="this/WorkoutDay" ID="11" parentID="2">
+   <atom label="WorkoutDay$0"/>
+</sig>
+
+<field label="allowed" ID="12" parentID="11">
+   <tuple> <atom label="WorkoutDay$0"/> <atom label="Exercise$0"/> </tuple>
+   <types> <type ID="11"/> <type ID="10"/> </types>
+</field>
+
+<sig label="this/Workout" ID="13" parentID="2">
+   <atom label="Workout$0"/>
+</sig>
+
+<field label="basedOn" ID="14" parentID="13">
+   <tuple> <atom label="Workout$0"/> <atom label="WorkoutDay$0"/> </tuple>
+   <types> <type ID="13"/> <type ID="11"/> </types>
+</field>
+
+<sig label="this/WorkoutSet" ID="15" parentID="2">
+   <atom label="WorkoutSet$0"/>
+   <atom label="WorkoutSet$1"/>
+</sig>
+
+<sig label="this/Training" ID="16" parentID="2" one="yes">
+   <atom label="Training$0"/>
+</sig>
+
+<field label="status" ID="17" parentID="16" var="yes">
+   <tuple> <atom label="Training$0"/> <atom label="Workout$0"/> <atom label="Planned$0"/> </tuple>
+   <types> <type ID="16"/> <type ID="13"/> <type ID="5"/> </types>
+</field>
+
+<field label="owner" ID="18" parentID="16" var="yes">
+   <types> <type ID="16"/> <type ID="15"/> <type ID="13"/> </types>
+</field>
+
+<field label="exercise" ID="19" parentID="16" var="yes">
+   <types> <type ID="16"/> <type ID="15"/> <type ID="10"/> </types>
+</field>
+
+<field label="reps" ID="20" parentID="16" var="yes">
+   <types> <type ID="16"/> <type ID="15"/> <type ID="1"/> </types>
+</field>
+
+<field label="loadGrams" ID="21" parentID="16" var="yes">
+   <types> <type ID="16"/> <type ID="15"/> <type ID="1"/> </types>
+</field>
+
+<sig label="univ" ID="2" builtin="yes">
+</sig>
+
+<skolem label="$ReachRecordingSets_w" ID="22">
+   <tuple> <atom label="Workout$0"/> </tuple>
+   <types> <type ID="13"/> </types>
+</skolem>
+
+</instance>
+<instance bitwidth="4" maxseq="2" mintrace="1" maxtrace="8" command="Run ReachRecordingSets for 2 but 4 int 8 steps, exactly 1 Workout, exactly 2 WorkoutSet, exactly 1 WorkoutDay, exactly 1 Exercise expect 1" filename="" tracelength="3" looplength="1">
+
+<sig label="seq/Int" ID="0" parentID="1" builtin="yes">
+</sig>
+
+<sig label="Int" ID="1" parentID="2" builtin="yes">
+</sig>
+
+<sig label="String" ID="3" parentID="2" builtin="yes">
+</sig>
+
+<sig label="this/Planned" ID="4" parentID="5" one="yes">
+   <atom label="Planned$0"/>
+</sig>
+
+<sig label="this/InProgress" ID="6" parentID="5" one="yes">
+   <atom label="InProgress$0"/>
+</sig>
+
+<sig label="this/Paused" ID="7" parentID="5" one="yes">
+   <atom label="Paused$0"/>
+</sig>
+
+<sig label="this/Completed" ID="8" parentID="5" one="yes">
+   <atom label="Completed$0"/>
+</sig>
+
+<sig label="this/Cancelled" ID="9" parentID="5" one="yes">
+   <atom label="Cancelled$0"/>
+</sig>
+
+<sig label="this/Status" ID="5" parentID="2" abstract="yes">
+</sig>
+
+<sig label="this/Exercise" ID="10" parentID="2">
+   <atom label="Exercise$0"/>
+</sig>
+
+<sig label="this/WorkoutDay" ID="11" parentID="2">
+   <atom label="WorkoutDay$0"/>
+</sig>
+
+<field label="allowed" ID="12" parentID="11">
+   <tuple> <atom label="WorkoutDay$0"/> <atom label="Exercise$0"/> </tuple>
+   <types> <type ID="11"/> <type ID="10"/> </types>
+</field>
+
+<sig label="this/Workout" ID="13" parentID="2">
+   <atom label="Workout$0"/>
+</sig>
+
+<field label="basedOn" ID="14" parentID="13">
+   <tuple> <atom label="Workout$0"/> <atom label="WorkoutDay$0"/> </tuple>
+   <types> <type ID="13"/> <type ID="11"/> </types>
+</field>
+
+<sig label="this/WorkoutSet" ID="15" parentID="2">
+   <atom label="WorkoutSet$0"/>
+   <atom label="WorkoutSet$1"/>
+</sig>
+
+<sig label="this/Training" ID="16" parentID="2" one="yes">
+   <atom label="Training$0"/>
+</sig>
+
+<field label="status" ID="17" parentID="16" var="yes">
+   <tuple> <atom label="Training$0"/> <atom label="Workout$0"/> <atom label="InProgress$0"/> </tuple>
+   <types> <type ID="16"/> <type ID="13"/> <type ID="5"/> </types>
+</field>
+
+<field label="owner" ID="18" parentID="16" var="yes">
+   <types> <type ID="16"/> <type ID="15"/> <type ID="13"/> </types>
+</field>
+
+<field label="exercise" ID="19" parentID="16" var="yes">
+   <types> <type ID="16"/> <type ID="15"/> <type ID="10"/> </types>
+</field>
+
+<field label="reps" ID="20" parentID="16" var="yes">
+   <types> <type ID="16"/> <type ID="15"/> <type ID="1"/> </types>
+</field>
+
+<field label="loadGrams" ID="21" parentID="16" var="yes">
+   <types> <type ID="16"/> <type ID="15"/> <type ID="1"/> </types>
+</field>
+
+<sig label="univ" ID="2" builtin="yes">
+</sig>
+
+<skolem label="$ReachRecordingSets_w" ID="22">
+   <tuple> <atom label="Workout$0"/> </tuple>
+   <types> <type ID="13"/> </types>
+</skolem>
+
+</instance>
+<instance bitwidth="4" maxseq="2" mintrace="1" maxtrace="8" command="Run ReachRecordingSets for 2 but 4 int 8 steps, exactly 1 Workout, exactly 2 WorkoutSet, exactly 1 WorkoutDay, exactly 1 Exercise expect 1" filename="" tracelength="3" looplength="1">
+
+<sig label="seq/Int" ID="0" parentID="1" builtin="yes">
+</sig>
+
+<sig label="Int" ID="1" parentID="2" builtin="yes">
+</sig>
+
+<sig label="String" ID="3" parentID="2" builtin="yes">
+</sig>
+
+<sig label="this/Planned" ID="4" parentID="5" one="yes">
+   <atom label="Planned$0"/>
+</sig>
+
+<sig label="this/InProgress" ID="6" parentID="5" one="yes">
+   <atom label="InProgress$0"/>
+</sig>
+
+<sig label="this/Paused" ID="7" parentID="5" one="yes">
+   <atom label="Paused$0"/>
+</sig>
+
+<sig label="this/Completed" ID="8" parentID="5" one="yes">
+   <atom label="Completed$0"/>
+</sig>
+
+<sig label="this/Cancelled" ID="9" parentID="5" one="yes">
+   <atom label="Cancelled$0"/>
+</sig>
+
+<sig label="this/Status" ID="5" parentID="2" abstract="yes">
+</sig>
+
+<sig label="this/Exercise" ID="10" parentID="2">
+   <atom label="Exercise$0"/>
+</sig>
+
+<sig label="this/WorkoutDay" ID="11" parentID="2">
+   <atom label="WorkoutDay$0"/>
+</sig>
+
+<field label="allowed" ID="12" parentID="11">
+   <tuple> <atom label="WorkoutDay$0"/> <atom label="Exercise$0"/> </tuple>
+   <types> <type ID="11"/> <type ID="10"/> </types>
+</field>
+
+<sig label="this/Workout" ID="13" parentID="2">
+   <atom label="Workout$0"/>
+</sig>
+
+<field label="basedOn" ID="14" parentID="13">
+   <tuple> <atom label="Workout$0"/> <atom label="WorkoutDay$0"/> </tuple>
+   <types> <type ID="13"/> <type ID="11"/> </types>
+</field>
+
+<sig label="this/WorkoutSet" ID="15" parentID="2">
+   <atom label="WorkoutSet$0"/>
+   <atom label="WorkoutSet$1"/>
+</sig>
+
+<sig label="this/Training" ID="16" parentID="2" one="yes">
+   <atom label="Training$0"/>
+</sig>
+
+<field label="status" ID="17" parentID="16" var="yes">
+   <tuple> <atom label="Training$0"/> <atom label="Workout$0"/> <atom label="InProgress$0"/> </tuple>
+   <types> <type ID="16"/> <type ID="13"/> <type ID="5"/> </types>
+</field>
+
+<field label="owner" ID="18" parentID="16" var="yes">
+   <tuple> <atom label="Training$0"/> <atom label="WorkoutSet$0"/> <atom label="Workout$0"/> </tuple>
+   <types> <type ID="16"/> <type ID="15"/> <type ID="13"/> </types>
+</field>
+
+<field label="exercise" ID="19" parentID="16" var="yes">
+   <tuple> <atom label="Training$0"/> <atom label="WorkoutSet$0"/> <atom label="Exercise$0"/> </tuple>
+   <types> <type ID="16"/> <type ID="15"/> <type ID="10"/> </types>
+</field>
+
+<field label="reps" ID="20" parentID="16" var="yes">
+   <tuple> <atom label="Training$0"/> <atom label="WorkoutSet$0"/> <atom label="7"/> </tuple>
+   <types> <type ID="16"/> <type ID="15"/> <type ID="1"/> </types>
+</field>
+
+<field label="loadGrams" ID="21" parentID="16" var="yes">
+   <tuple> <atom label="Training$0"/> <atom label="WorkoutSet$0"/> <atom label="7"/> </tuple>
+   <types> <type ID="16"/> <type ID="15"/> <type ID="1"/> </types>
+</field>
+
+<sig label="univ" ID="2" builtin="yes">
+</sig>
+
+<skolem label="$ReachRecordingSets_w" ID="22">
+   <tuple> <atom label="Workout$0"/> </tuple>
+   <types> <type ID="13"/> </types>
+</skolem>
+
+</instance>
+
+</alloy>

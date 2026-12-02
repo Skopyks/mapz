@@ -1,0 +1,137 @@
+<alloy builddate="2025-01-09T08:17:18.350Z">
+
+<instance bitwidth="4" maxseq="6" mintrace="-1" maxtrace="-1" command="Run showWorkoutAndMeal for 6 but 4 int, exactly 1 User, exactly 1 WorkoutDay, exactly 2 PlannedExercise, exactly 2 Exercise, exactly 1 WorkoutSet expect 1" filename="" tracelength="1" looplength="1">
+
+<sig label="seq/Int" ID="0" parentID="1" builtin="yes">
+</sig>
+
+<sig label="Int" ID="1" parentID="2" builtin="yes">
+</sig>
+
+<sig label="String" ID="3" parentID="2" builtin="yes">
+</sig>
+
+<sig label="this/Planned" ID="4" parentID="5" one="yes">
+   <atom label="Planned$0"/>
+</sig>
+
+<sig label="this/InProgress" ID="6" parentID="5" one="yes">
+   <atom label="InProgress$0"/>
+</sig>
+
+<sig label="this/Paused" ID="7" parentID="5" one="yes">
+   <atom label="Paused$0"/>
+</sig>
+
+<sig label="this/Completed" ID="8" parentID="5" one="yes">
+   <atom label="Completed$0"/>
+</sig>
+
+<sig label="this/Cancelled" ID="9" parentID="5" one="yes">
+   <atom label="Cancelled$0"/>
+</sig>
+
+<sig label="this/Status" ID="5" parentID="2" abstract="yes">
+</sig>
+
+<sig label="this/User" ID="10" parentID="2">
+   <atom label="User$0"/>
+</sig>
+
+<field label="profile" ID="11" parentID="10">
+   <tuple> <atom label="User$0"/> <atom label="FitnessProfile$0"/> </tuple>
+   <types> <type ID="10"/> <type ID="12"/> </types>
+</field>
+
+<field label="records" ID="13" parentID="10">
+   <tuple> <atom label="User$0"/> <atom label="Workout$0"/> </tuple>
+   <tuple> <atom label="User$0"/> <atom label="Meal$0"/> </tuple>
+   <types> <type ID="10"/> <type ID="14"/> </types>
+</field>
+
+<sig label="this/FitnessProfile" ID="12" parentID="2">
+   <atom label="FitnessProfile$0"/>
+</sig>
+
+<sig label="this/Workout" ID="15" parentID="14">
+   <atom label="Workout$0"/>
+</sig>
+
+<field label="basedOn" ID="16" parentID="15">
+   <tuple> <atom label="Workout$0"/> <atom label="WorkoutDay$0"/> </tuple>
+   <types> <type ID="15"/> <type ID="17"/> </types>
+</field>
+
+<field label="status" ID="18" parentID="15">
+   <tuple> <atom label="Workout$0"/> <atom label="InProgress$0"/> </tuple>
+   <types> <type ID="15"/> <type ID="5"/> </types>
+</field>
+
+<field label="sets" ID="19" parentID="15">
+   <tuple> <atom label="Workout$0"/> <atom label="WorkoutSet$0"/> </tuple>
+   <types> <type ID="15"/> <type ID="20"/> </types>
+</field>
+
+<sig label="this/Meal" ID="21" parentID="14">
+   <atom label="Meal$0"/>
+</sig>
+
+<sig label="this/TrackedEntry" ID="14" parentID="2" abstract="yes">
+</sig>
+
+<sig label="this/WorkoutDay" ID="17" parentID="2">
+   <atom label="WorkoutDay$0"/>
+</sig>
+
+<field label="plannedExercises" ID="22" parentID="17">
+   <tuple> <atom label="WorkoutDay$0"/> <atom label="PlannedExercise$0"/> </tuple>
+   <tuple> <atom label="WorkoutDay$0"/> <atom label="PlannedExercise$1"/> </tuple>
+   <types> <type ID="17"/> <type ID="23"/> </types>
+</field>
+
+<sig label="this/PlannedExercise" ID="23" parentID="2">
+   <atom label="PlannedExercise$0"/>
+   <atom label="PlannedExercise$1"/>
+</sig>
+
+<field label="exercise" ID="24" parentID="23">
+   <tuple> <atom label="PlannedExercise$0"/> <atom label="Exercise$0"/> </tuple>
+   <tuple> <atom label="PlannedExercise$1"/> <atom label="Exercise$1"/> </tuple>
+   <types> <type ID="23"/> <type ID="25"/> </types>
+</field>
+
+<sig label="this/Exercise" ID="25" parentID="2">
+   <atom label="Exercise$0"/>
+   <atom label="Exercise$1"/>
+</sig>
+
+<sig label="this/WorkoutSet" ID="20" parentID="2">
+   <atom label="WorkoutSet$0"/>
+</sig>
+
+<field label="exercise" ID="26" parentID="20">
+   <tuple> <atom label="WorkoutSet$0"/> <atom label="Exercise$0"/> </tuple>
+   <types> <type ID="20"/> <type ID="25"/> </types>
+</field>
+
+<field label="repetitions" ID="27" parentID="20">
+   <tuple> <atom label="WorkoutSet$0"/> <atom label="5"/> </tuple>
+   <types> <type ID="20"/> <type ID="1"/> </types>
+</field>
+
+<field label="loadGrams" ID="28" parentID="20">
+   <tuple> <atom label="WorkoutSet$0"/> <atom label="7"/> </tuple>
+   <types> <type ID="20"/> <type ID="1"/> </types>
+</field>
+
+<sig label="univ" ID="2" builtin="yes">
+</sig>
+
+<skolem label="$showWorkoutAndMeal_w" ID="29">
+   <tuple> <atom label="Workout$0"/> </tuple>
+   <types> <type ID="15"/> </types>
+</skolem>
+
+</instance>
+
+</alloy>

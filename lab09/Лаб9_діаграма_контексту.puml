@@ -1,0 +1,19 @@
+@startuml
+!include <C4/C4_Context>
+!pragma layout smetana
+LAYOUT_TOP_DOWN()
+skinparam defaultFontName Segoe UI
+title Фітнес-помічник — C4: контекст
+
+Person(visitor, "Відвідувач", "Переглядає каталог, реєструється та входить")
+Person(member, "Зареєстрований користувач", "Планує тренування, записує підходи й харчування")
+Person(admin, "Адміністратор", "Керує каталогом вправ")
+System(fitness, "Фітнес-помічник", "Вебзастосунок: плани, результати, КБЖУ та прогрес")
+System_Ext(foodai, "FoodAI", "Зовнішній провайдер розпізнавання їжі за фото")
+
+Rel(visitor, fitness, "UC01–UC03: обліковий запис і відкритий каталог")
+Rel(member, fitness, "UC04–UC11: профіль, тренування, їжа й прогрес")
+Rel(admin, fitness, "UC12: додавання та редагування вправ")
+Rel(fitness, foodai, "UC10: надсилає фото й отримує припущення")
+SHOW_LEGEND()
+@enduml

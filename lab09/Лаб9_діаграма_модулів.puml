@@ -1,0 +1,44 @@
+@startuml
+!include <C4/C4_Component>
+!pragma layout smetana
+LAYOUT_TOP_DOWN()
+skinparam defaultFontName Segoe UI
+title Фітнес-помічник — C4: компоненти Fitness API
+
+Container_Boundary(api, "Fitness API — модульний моноліт") {
+  Component(WebAPI, "WebAPI", "FastAPI routes", "Транспорт, DTO, передавання команд сервісам")
+  Component(AccountsModule, "AccountsModule", "Python package", "Автентифікація, права та профіль")
+  Component(TrainingModule, "TrainingModule", "Python package", "Каталог, плани, підходи та стани Workout")
+  Component(NutritionModule, "NutritionModule", "Python package", "MealEntrySession, їжа, підтвердження та КБЖУ")
+  Component(ProgressModule, "ProgressModule", "Python package", "Підсумки й проєкції історичних записів")
+  Component(PersistenceModule, "PersistenceModule", "SQLAlchemy / repositories", "Публічний IStorage, транзакції та доступ до PostgreSQL")
+  Component(FoodAIGateway, "FoodAIGateway", "Async HTTP adapter", "Тайм-аут, requestId, перевірка відповіді провайдера")
+  Component(DomainKernel, "DomainKernel", "Python contracts / value types", "Стабільні типи, DTO та контракт RecognitionReply")
+}
+
+Rel(WebAPI, AccountsModule, "Викликає IAccounts", "in-process")
+Rel(WebAPI, TrainingModule, "Викликає ITraining", "in-process")
+Rel(WebAPI, NutritionModule, "Викликає INutrition", "in-process")
+Rel(WebAPI, ProgressModule, "Викликає IProgress", "in-process")
+Rel(AccountsModule, PersistenceModule, "Зберігає акаунт і профіль", "IStorage")
+Rel(AccountsModule, DomainKernel, "Імпортує типи й контракти", "Python import")
+Rel(TrainingModule, AccountsModule, "Перевіряє права власника", "IAccounts")
+Rel(TrainingModule, PersistenceModule, "Зберігає плани та результати", "IStorage")
+Rel(TrainingModule, DomainKernel, "Імпортує типи й контракти", "Python import")
+Rel(NutritionModule, AccountsModule, "Перевіряє права власника", "IAccounts")
+Rel(NutritionModule, PersistenceModule, "Атомарно записує прийом їжі", "IStorage")
+Rel(NutritionModule, FoodAIGateway, "Запитує розпізнавання", "IFoodRecognition")
+Rel(NutritionModule, DomainKernel, "Використовує типи та реалізує RecognitionReply", "Python import")
+Rel(ProgressModule, AccountsModule, "Перевіряє права читання", "IAccounts")
+Rel(ProgressModule, PersistenceModule, "Читає проєкції історичних даних", "IStorage")
+Rel(ProgressModule, DomainKernel, "Імпортує типи й контракти", "Python import")
+Rel(PersistenceModule, DomainKernel, "Імпортує типи даних і DTO", "Python import")
+Rel(FoodAIGateway, DomainKernel, "Залежить від RecognitionReply, а не від MealEntrySession", "Python import")
+
+note bottom of FoodAIGateway
+  Стрілки показують залежності коду.
+  Callback виконується через RecognitionReply.
+  Прямого імпорту NutritionModule немає.
+end note
+SHOW_LEGEND()
+@enduml

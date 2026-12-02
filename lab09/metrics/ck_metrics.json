@@ -1,0 +1,538 @@
+{
+  "metrics": [
+    {
+      "name": "User",
+      "kind": "class",
+      "WMC": 7,
+      "DIT": 0,
+      "NOC": 0,
+      "CBO": 9,
+      "neighbors": [
+        "ExerciseCatalog",
+        "FitnessProfile",
+        "Meal",
+        "MealEntrySession",
+        "ProgressSummary",
+        "TrackedEntry",
+        "Workout",
+        "WorkoutDay",
+        "WorkoutPlan"
+      ]
+    },
+    {
+      "name": "FitnessProfile",
+      "kind": "class",
+      "WMC": 4,
+      "DIT": 0,
+      "NOC": 0,
+      "CBO": 2,
+      "neighbors": [
+        "NutritionTotals",
+        "User"
+      ]
+    },
+    {
+      "name": "ExerciseCatalog",
+      "kind": "class",
+      "WMC": 4,
+      "DIT": 0,
+      "NOC": 0,
+      "CBO": 2,
+      "neighbors": [
+        "Exercise",
+        "User"
+      ]
+    },
+    {
+      "name": "Exercise",
+      "kind": "class",
+      "WMC": 2,
+      "DIT": 0,
+      "NOC": 0,
+      "CBO": 5,
+      "neighbors": [
+        "ExerciseCatalog",
+        "PlannedExercise",
+        "Workout",
+        "WorkoutDay",
+        "WorkoutSet"
+      ]
+    },
+    {
+      "name": "WorkoutPlan",
+      "kind": "class",
+      "WMC": 4,
+      "DIT": 0,
+      "NOC": 0,
+      "CBO": 2,
+      "neighbors": [
+        "User",
+        "WorkoutDay"
+      ]
+    },
+    {
+      "name": "WorkoutDay",
+      "kind": "class",
+      "WMC": 3,
+      "DIT": 0,
+      "NOC": 0,
+      "CBO": 5,
+      "neighbors": [
+        "Exercise",
+        "PlannedExercise",
+        "User",
+        "Workout",
+        "WorkoutPlan"
+      ]
+    },
+    {
+      "name": "PlannedExercise",
+      "kind": "class",
+      "WMC": 2,
+      "DIT": 0,
+      "NOC": 0,
+      "CBO": 2,
+      "neighbors": [
+        "Exercise",
+        "WorkoutDay"
+      ]
+    },
+    {
+      "name": "TrackedEntry",
+      "kind": "abstract class",
+      "WMC": 2,
+      "DIT": 0,
+      "NOC": 2,
+      "CBO": 1,
+      "neighbors": [
+        "User"
+      ]
+    },
+    {
+      "name": "Workout",
+      "kind": "class",
+      "WMC": 8,
+      "DIT": 1,
+      "NOC": 0,
+      "CBO": 5,
+      "neighbors": [
+        "Exercise",
+        "ProgressSummary",
+        "User",
+        "WorkoutDay",
+        "WorkoutSet"
+      ]
+    },
+    {
+      "name": "WorkoutSet",
+      "kind": "class",
+      "WMC": 3,
+      "DIT": 0,
+      "NOC": 0,
+      "CBO": 2,
+      "neighbors": [
+        "Exercise",
+        "Workout"
+      ]
+    },
+    {
+      "name": "ProgressSummary",
+      "kind": "class",
+      "WMC": 2,
+      "DIT": 0,
+      "NOC": 0,
+      "CBO": 3,
+      "neighbors": [
+        "Meal",
+        "User",
+        "Workout"
+      ]
+    },
+    {
+      "name": "Meal",
+      "kind": "class",
+      "WMC": 7,
+      "DIT": 1,
+      "NOC": 0,
+      "CBO": 7,
+      "neighbors": [
+        "FoodProduct",
+        "FoodSuggestion",
+        "MealEntrySession",
+        "MealItem",
+        "NutritionTotals",
+        "ProgressSummary",
+        "User"
+      ]
+    },
+    {
+      "name": "MealItem",
+      "kind": "class",
+      "WMC": 3,
+      "DIT": 0,
+      "NOC": 0,
+      "CBO": 3,
+      "neighbors": [
+        "FoodProduct",
+        "Meal",
+        "NutritionTotals"
+      ]
+    },
+    {
+      "name": "FoodProduct",
+      "kind": "class",
+      "WMC": 2,
+      "DIT": 0,
+      "NOC": 0,
+      "CBO": 4,
+      "neighbors": [
+        "Meal",
+        "MealEntrySession",
+        "MealItem",
+        "NutritionTotals"
+      ]
+    },
+    {
+      "name": "NutritionTotals",
+      "kind": "class",
+      "WMC": 3,
+      "DIT": 0,
+      "NOC": 0,
+      "CBO": 5,
+      "neighbors": [
+        "FitnessProfile",
+        "FoodProduct",
+        "Meal",
+        "MealItem",
+        "NutritionCalculable"
+      ]
+    },
+    {
+      "name": "NutritionCalculable",
+      "kind": "interface",
+      "WMC": 2,
+      "DIT": 0,
+      "NOC": 2,
+      "CBO": 1,
+      "neighbors": [
+        "NutritionTotals"
+      ]
+    },
+    {
+      "name": "FoodRecognitionService",
+      "kind": "class",
+      "WMC": 4,
+      "DIT": 0,
+      "NOC": 0,
+      "CBO": 3,
+      "neighbors": [
+        "FoodAIEndpoint",
+        "FoodSuggestion",
+        "MealEntrySession"
+      ]
+    },
+    {
+      "name": "FoodSuggestion",
+      "kind": "class",
+      "WMC": 2,
+      "DIT": 0,
+      "NOC": 0,
+      "CBO": 4,
+      "neighbors": [
+        "FoodAIEndpoint",
+        "FoodRecognitionService",
+        "Meal",
+        "MealEntrySession"
+      ]
+    },
+    {
+      "name": "MealEntrySession",
+      "kind": "class",
+      "WMC": 8,
+      "DIT": 0,
+      "NOC": 0,
+      "CBO": 5,
+      "neighbors": [
+        "FoodProduct",
+        "FoodRecognitionService",
+        "FoodSuggestion",
+        "Meal",
+        "User"
+      ]
+    },
+    {
+      "name": "FoodAIEndpoint",
+      "kind": "interface",
+      "WMC": 2,
+      "DIT": 0,
+      "NOC": 0,
+      "CBO": 2,
+      "neighbors": [
+        "FoodRecognitionService",
+        "FoodSuggestion"
+      ]
+    }
+  ],
+  "pairs": [
+    [
+      "FitnessProfile",
+      "User"
+    ],
+    [
+      "User",
+      "WorkoutDay"
+    ],
+    [
+      "User",
+      "WorkoutPlan"
+    ],
+    [
+      "User",
+      "Workout"
+    ],
+    [
+      "Meal",
+      "User"
+    ],
+    [
+      "ProgressSummary",
+      "User"
+    ],
+    [
+      "FitnessProfile",
+      "NutritionTotals"
+    ],
+    [
+      "Exercise",
+      "ExerciseCatalog"
+    ],
+    [
+      "ExerciseCatalog",
+      "User"
+    ],
+    [
+      "WorkoutDay",
+      "WorkoutPlan"
+    ],
+    [
+      "Exercise",
+      "WorkoutDay"
+    ],
+    [
+      "PlannedExercise",
+      "WorkoutDay"
+    ],
+    [
+      "Exercise",
+      "Workout"
+    ],
+    [
+      "Workout",
+      "WorkoutSet"
+    ],
+    [
+      "ProgressSummary",
+      "Workout"
+    ],
+    [
+      "Meal",
+      "ProgressSummary"
+    ],
+    [
+      "FoodProduct",
+      "Meal"
+    ],
+    [
+      "Meal",
+      "MealItem"
+    ],
+    [
+      "FoodSuggestion",
+      "Meal"
+    ],
+    [
+      "Meal",
+      "NutritionTotals"
+    ],
+    [
+      "MealItem",
+      "NutritionTotals"
+    ],
+    [
+      "FoodProduct",
+      "NutritionTotals"
+    ],
+    [
+      "NutritionCalculable",
+      "NutritionTotals"
+    ],
+    [
+      "FoodRecognitionService",
+      "FoodSuggestion"
+    ],
+    [
+      "FoodRecognitionService",
+      "MealEntrySession"
+    ],
+    [
+      "MealEntrySession",
+      "User"
+    ],
+    [
+      "Meal",
+      "MealEntrySession"
+    ],
+    [
+      "FoodProduct",
+      "MealEntrySession"
+    ],
+    [
+      "FoodSuggestion",
+      "MealEntrySession"
+    ],
+    [
+      "FoodAIEndpoint",
+      "FoodSuggestion"
+    ],
+    [
+      "Exercise",
+      "PlannedExercise"
+    ],
+    [
+      "TrackedEntry",
+      "User"
+    ],
+    [
+      "Workout",
+      "WorkoutDay"
+    ],
+    [
+      "Exercise",
+      "WorkoutSet"
+    ],
+    [
+      "FoodProduct",
+      "MealItem"
+    ],
+    [
+      "FoodAIEndpoint",
+      "FoodRecognitionService"
+    ]
+  ],
+  "methods": {
+    "User": [
+      "    +{static} register(name : String, email : String, password : String) : User",
+      "    +{static} authenticate(email : String, password : String) : Optional<User>",
+      "    +updateProfile(profile : FitnessProfile) : void",
+      "    +createWorkoutPlan(title : String, days : List<WorkoutDay>) : WorkoutPlan",
+      "    +startWorkout(day : WorkoutDay, date : Date) : Workout",
+      "    +recordMeal(meal : Meal) : void",
+      "    +getProgress(from : Date, to : Date) : ProgressSummary"
+    ],
+    "FitnessProfile": [
+      "    +updateMeasurements(heightCm : Decimal, weightKg : Decimal) : void",
+      "    +setGoal(goal : FitnessGoal) : void",
+      "    +calculateDailyTarget() : NutritionTotals",
+      "    +validate() : Boolean"
+    ],
+    "ExerciseCatalog": [
+      "    +search(query : String) : List<Exercise>",
+      "    +addExercise(exercise : Exercise, actor : User) : void",
+      "    +updateExercise(exercise : Exercise, actor : User) : void",
+      "    +deactivateExercise(exerciseId : UUID, actor : User) : void"
+    ],
+    "Exercise": [
+      "    +updateDetails(name : String, muscleGroup : String, equipment : String) : void",
+      "    +deactivate() : void"
+    ],
+    "WorkoutPlan": [
+      "    +rename(title : String) : void",
+      "    +addDay(day : WorkoutDay) : void",
+      "    +archive() : void",
+      "    +validate() : Boolean"
+    ],
+    "WorkoutDay": [
+      "    +addExercise(exercise : Exercise, sets : Int, repetitions : Int, restSeconds : Int) : PlannedExercise",
+      "    +removeExercise(plannedExerciseId : UUID) : void",
+      "    +validate() : Boolean"
+    ],
+    "PlannedExercise": [
+      "    +updateTargets(sets : Int, repetitions : Int, restSeconds : Int) : void",
+      "    +validate() : Boolean"
+    ],
+    "TrackedEntry": [
+      "    +{abstract} validate() : Boolean",
+      "    +{abstract} describe() : String"
+    ],
+    "Workout": [
+      "    +start() : void",
+      "    +pause() : void",
+      "    +resume() : void",
+      "    +complete() : void",
+      "    +cancel() : void",
+      "    +addSet(exercise : Exercise, repetitions : Int, weightKg : Decimal) : WorkoutSet",
+      "    +validate() : Boolean",
+      "    +describe() : String"
+    ],
+    "WorkoutSet": [
+      "    +updateResult(repetitions : Int, weightKg : Decimal) : void",
+      "    +calculateVolume() : Decimal",
+      "    +validate() : Boolean"
+    ],
+    "ProgressSummary": [
+      "    +refresh(workouts : List<Workout>, meals : List<Meal>) : void",
+      "    +averageDailyCalories() : Decimal"
+    ],
+    "Meal": [
+      "    +addItem(product : FoodProduct, massGrams : Decimal) : MealItem",
+      "    +addRecognizedItem(suggestion : FoodSuggestion, product : FoodProduct, confirmedMassGrams : Decimal) : MealItem",
+      "    +removeItem(itemId : UUID) : void",
+      "    +calculateNutrition() : NutritionTotals",
+      "    +hasValidNutrition() : Boolean",
+      "    +validate() : Boolean",
+      "    +describe() : String"
+    ],
+    "MealItem": [
+      "    +updateMass(massGrams : Decimal) : void",
+      "    +calculateNutrition() : NutritionTotals",
+      "    +hasValidNutrition() : Boolean"
+    ],
+    "FoodProduct": [
+      "    +updateNutrition(per100g : NutritionTotals) : void",
+      "    +nutritionFor(massGrams : Decimal) : NutritionTotals"
+    ],
+    "NutritionTotals": [
+      "    +add(other : NutritionTotals) : NutritionTotals",
+      "    +scale(factor : Decimal) : NutritionTotals",
+      "    +isNonNegative() : Boolean"
+    ],
+    "NutritionCalculable": [
+      "    +calculateNutrition() : NutritionTotals",
+      "    +hasValidNutrition() : Boolean"
+    ],
+    "FoodRecognitionService": [
+      "    +recognize(image : Binary) : List<FoodSuggestion>",
+      "    +isAvailable() : Boolean",
+      "    +requestRecognition(requestId : UUID, image : Binary, replyTo : MealEntrySession) : void",
+      "    +cancelRecognition(requestId : UUID) : void"
+    ],
+    "FoodSuggestion": [
+      "    +correct(productName : String, massGrams : Decimal) : void",
+      "    +validate() : Boolean"
+    ],
+    "MealEntrySession": [
+      "    +initialize(user : User, meal : Meal) : void",
+      "    +addManualItem(product : FoodProduct, massGrams : Decimal) : void",
+      "    +requestPhoto(image : Binary) : void",
+      "    +acceptRecognition(requestId : UUID, suggestions : List<FoodSuggestion>) : void",
+      "    +failRecognition(requestId : UUID, reason : String) : void",
+      "    +confirmSuggestion(suggestion : FoodSuggestion, product : FoodProduct, massGrams : Decimal) : void",
+      "    +submit() : Boolean",
+      "    +close() : void"
+    ],
+    "FoodAIEndpoint": [
+      "  +recognize(image : Binary) : List<FoodSuggestion>",
+      "  +isAvailable() : Boolean"
+    ]
+  }
+}

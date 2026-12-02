@@ -1,0 +1,26 @@
+{
+  "MealEntrySession": {
+    "M": 8,
+    "R": 9,
+    "RFC": 17,
+    "calls": [
+      "User.getProgress",
+      "Meal.describe",
+      "FoodRecognitionService.requestRecognition",
+      "Meal.addRecognizedItem",
+      "Meal.addItem",
+      "Meal.validate",
+      "Meal.calculateNutrition",
+      "User.recordMeal",
+      "FoodRecognitionService.cancelRecognition"
+    ]
+  },
+  "Workout": {
+    "M": 8,
+    "R": 1,
+    "RFC": 9,
+    "calls": [
+      "WorkoutDay.validate"
+    ]
+  }
+}

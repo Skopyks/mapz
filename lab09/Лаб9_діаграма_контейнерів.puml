@@ -1,0 +1,31 @@
+@startuml
+!include <C4/C4_Container>
+!pragma layout smetana
+LAYOUT_TOP_DOWN()
+skinparam defaultFontName Segoe UI
+title Фітнес-помічник — C4: контейнери
+
+Person(user, "Користувач", "Відвідувач, Member або Admin згідно з правами")
+System_Ext(foodai, "FoodAI", "Зовнішній HTTPS API")
+
+System_Boundary(system, "Фітнес-помічник") {
+  Container(spa, "WebClient", "React / TypeScript; браузер", "Інтерфейс, форми тренувань і харчування")
+  Container(web, "WebDelivery", "Nginx", "Видає SPA, завершує TLS, проксіює /api")
+  Container(api, "Fitness API", "Python / FastAPI; один процес застосунку", "Модульний моноліт; локальний async-шлюз FoodAI")
+  ContainerDb(db, "Fitness DB", "PostgreSQL", "Користувачі, плани, результати та харчування")
+}
+
+Rel(user, spa, "Взаємодіє з формами та переглядає дані", "Браузерний UI")
+Rel(user, web, "Відкриває сайт і завантажує SPA", "HTTPS / TCP 443")
+Rel(spa, web, "Запити /api; фото; отримання результату за requestId", "HTTPS / JSON, multipart; TCP 443")
+Rel(web, api, "Проксіює запити до API", "HTTPS / REST; TCP 8443")
+Rel(api, db, "Читає дані; атомарно зберігає Meal та підсумок", "PostgreSQL protocol / TLS; TCP 5432")
+Rel(api, foodai, "Розпізнає фото з локальним тайм-аутом", "HTTPS / JSON, multipart; TCP 443")
+
+note bottom of api
+  Фоновий виклик — у тому самому процесі.
+  Це не окремий worker або мікросервіс.
+  requestId і відновлення форми мають бути контрольовані.
+end note
+SHOW_LEGEND()
+@enduml

@@ -1,0 +1,407 @@
+{
+  "edges": [
+    [
+      "WebAPI",
+      "AccountsModule"
+    ],
+    [
+      "WebAPI",
+      "TrainingModule"
+    ],
+    [
+      "WebAPI",
+      "NutritionModule"
+    ],
+    [
+      "WebAPI",
+      "ProgressModule"
+    ],
+    [
+      "AccountsModule",
+      "PersistenceModule"
+    ],
+    [
+      "AccountsModule",
+      "DomainKernel"
+    ],
+    [
+      "TrainingModule",
+      "AccountsModule"
+    ],
+    [
+      "TrainingModule",
+      "PersistenceModule"
+    ],
+    [
+      "TrainingModule",
+      "DomainKernel"
+    ],
+    [
+      "NutritionModule",
+      "AccountsModule"
+    ],
+    [
+      "NutritionModule",
+      "PersistenceModule"
+    ],
+    [
+      "NutritionModule",
+      "FoodAIGateway"
+    ],
+    [
+      "NutritionModule",
+      "DomainKernel"
+    ],
+    [
+      "ProgressModule",
+      "AccountsModule"
+    ],
+    [
+      "ProgressModule",
+      "PersistenceModule"
+    ],
+    [
+      "ProgressModule",
+      "DomainKernel"
+    ],
+    [
+      "PersistenceModule",
+      "DomainKernel"
+    ],
+    [
+      "FoodAIGateway",
+      "DomainKernel"
+    ]
+  ],
+  "current": {
+    "rows": [
+      {
+        "name": "WebAPI",
+        "Ca": 0,
+        "Ce": 4,
+        "I": 1,
+        "incoming": [],
+        "outgoing": [
+          "AccountsModule",
+          "TrainingModule",
+          "NutritionModule",
+          "ProgressModule"
+        ]
+      },
+      {
+        "name": "AccountsModule",
+        "Ca": 4,
+        "Ce": 2,
+        "I": 0.3333333333333333,
+        "incoming": [
+          "WebAPI",
+          "TrainingModule",
+          "NutritionModule",
+          "ProgressModule"
+        ],
+        "outgoing": [
+          "PersistenceModule",
+          "DomainKernel"
+        ]
+      },
+      {
+        "name": "TrainingModule",
+        "Ca": 1,
+        "Ce": 3,
+        "I": 0.75,
+        "incoming": [
+          "WebAPI"
+        ],
+        "outgoing": [
+          "AccountsModule",
+          "PersistenceModule",
+          "DomainKernel"
+        ]
+      },
+      {
+        "name": "NutritionModule",
+        "Ca": 1,
+        "Ce": 4,
+        "I": 0.8,
+        "incoming": [
+          "WebAPI"
+        ],
+        "outgoing": [
+          "AccountsModule",
+          "PersistenceModule",
+          "FoodAIGateway",
+          "DomainKernel"
+        ]
+      },
+      {
+        "name": "ProgressModule",
+        "Ca": 1,
+        "Ce": 3,
+        "I": 0.75,
+        "incoming": [
+          "WebAPI"
+        ],
+        "outgoing": [
+          "AccountsModule",
+          "PersistenceModule",
+          "DomainKernel"
+        ]
+      },
+      {
+        "name": "PersistenceModule",
+        "Ca": 4,
+        "Ce": 1,
+        "I": 0.2,
+        "incoming": [
+          "AccountsModule",
+          "TrainingModule",
+          "NutritionModule",
+          "ProgressModule"
+        ],
+        "outgoing": [
+          "DomainKernel"
+        ]
+      },
+      {
+        "name": "FoodAIGateway",
+        "Ca": 1,
+        "Ce": 1,
+        "I": 0.5,
+        "incoming": [
+          "NutritionModule"
+        ],
+        "outgoing": [
+          "DomainKernel"
+        ]
+      },
+      {
+        "name": "DomainKernel",
+        "Ca": 6,
+        "Ce": 0,
+        "I": 0,
+        "incoming": [
+          "AccountsModule",
+          "TrainingModule",
+          "NutritionModule",
+          "ProgressModule",
+          "PersistenceModule",
+          "FoodAIGateway"
+        ],
+        "outgoing": []
+      }
+    ],
+    "SDPviolations": [],
+    "cycleEdges": [],
+    "ADP": true
+  },
+  "baselineEdges": [
+    [
+      "WebAPI",
+      "AccountsModule"
+    ],
+    [
+      "WebAPI",
+      "TrainingModule"
+    ],
+    [
+      "WebAPI",
+      "NutritionModule"
+    ],
+    [
+      "WebAPI",
+      "ProgressModule"
+    ],
+    [
+      "AccountsModule",
+      "PersistenceModule"
+    ],
+    [
+      "AccountsModule",
+      "DomainKernel"
+    ],
+    [
+      "TrainingModule",
+      "AccountsModule"
+    ],
+    [
+      "TrainingModule",
+      "PersistenceModule"
+    ],
+    [
+      "TrainingModule",
+      "DomainKernel"
+    ],
+    [
+      "NutritionModule",
+      "AccountsModule"
+    ],
+    [
+      "NutritionModule",
+      "PersistenceModule"
+    ],
+    [
+      "NutritionModule",
+      "FoodAIGateway"
+    ],
+    [
+      "NutritionModule",
+      "DomainKernel"
+    ],
+    [
+      "ProgressModule",
+      "AccountsModule"
+    ],
+    [
+      "ProgressModule",
+      "PersistenceModule"
+    ],
+    [
+      "ProgressModule",
+      "DomainKernel"
+    ],
+    [
+      "PersistenceModule",
+      "DomainKernel"
+    ],
+    [
+      "FoodAIGateway",
+      "DomainKernel"
+    ],
+    [
+      "FoodAIGateway",
+      "NutritionModule"
+    ]
+  ],
+  "baseline": {
+    "rows": [
+      {
+        "name": "WebAPI",
+        "Ca": 0,
+        "Ce": 4,
+        "I": 1,
+        "incoming": [],
+        "outgoing": [
+          "AccountsModule",
+          "TrainingModule",
+          "NutritionModule",
+          "ProgressModule"
+        ]
+      },
+      {
+        "name": "AccountsModule",
+        "Ca": 4,
+        "Ce": 2,
+        "I": 0.3333333333333333,
+        "incoming": [
+          "WebAPI",
+          "TrainingModule",
+          "NutritionModule",
+          "ProgressModule"
+        ],
+        "outgoing": [
+          "PersistenceModule",
+          "DomainKernel"
+        ]
+      },
+      {
+        "name": "TrainingModule",
+        "Ca": 1,
+        "Ce": 3,
+        "I": 0.75,
+        "incoming": [
+          "WebAPI"
+        ],
+        "outgoing": [
+          "AccountsModule",
+          "PersistenceModule",
+          "DomainKernel"
+        ]
+      },
+      {
+        "name": "NutritionModule",
+        "Ca": 2,
+        "Ce": 4,
+        "I": 0.6666666666666666,
+        "incoming": [
+          "WebAPI",
+          "FoodAIGateway"
+        ],
+        "outgoing": [
+          "AccountsModule",
+          "PersistenceModule",
+          "FoodAIGateway",
+          "DomainKernel"
+        ]
+      },
+      {
+        "name": "ProgressModule",
+        "Ca": 1,
+        "Ce": 3,
+        "I": 0.75,
+        "incoming": [
+          "WebAPI"
+        ],
+        "outgoing": [
+          "AccountsModule",
+          "PersistenceModule",
+          "DomainKernel"
+        ]
+      },
+      {
+        "name": "PersistenceModule",
+        "Ca": 4,
+        "Ce": 1,
+        "I": 0.2,
+        "incoming": [
+          "AccountsModule",
+          "TrainingModule",
+          "NutritionModule",
+          "ProgressModule"
+        ],
+        "outgoing": [
+          "DomainKernel"
+        ]
+      },
+      {
+        "name": "FoodAIGateway",
+        "Ca": 1,
+        "Ce": 2,
+        "I": 0.6666666666666666,
+        "incoming": [
+          "NutritionModule"
+        ],
+        "outgoing": [
+          "DomainKernel",
+          "NutritionModule"
+        ]
+      },
+      {
+        "name": "DomainKernel",
+        "Ca": 6,
+        "Ce": 0,
+        "I": 0,
+        "incoming": [
+          "AccountsModule",
+          "TrainingModule",
+          "NutritionModule",
+          "ProgressModule",
+          "PersistenceModule",
+          "FoodAIGateway"
+        ],
+        "outgoing": []
+      }
+    ],
+    "SDPviolations": [],
+    "cycleEdges": [
+      [
+        "NutritionModule",
+        "FoodAIGateway"
+      ],
+      [
+        "FoodAIGateway",
+        "NutritionModule"
+      ]
+    ],
+    "ADP": false
+  }
+}

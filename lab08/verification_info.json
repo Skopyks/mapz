@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-02",
+  "results": "verification_summary.json",
+  "static_solver": "SAT4J",
+  "analyzer": "Alloy Analyzer 6.2.0",
+  "checks": 18,
+  "image_origin": "Alloy Visualizer window content rendered from saved XML instances",
+  "sources": "source_hashes.json",
+  "dynamic_solver": "Glucose"
+}

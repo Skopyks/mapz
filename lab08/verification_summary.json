@@ -1,0 +1,316 @@
+[
+  {
+    "folder": "static_00",
+    "command": "showRepeatedExercise",
+    "type": "run",
+    "result": "SAT",
+    "expect": 1,
+    "solutions": 3,
+    "solver": "sat4j",
+    "bitwidth": 4,
+    "maxSteps": -1,
+    "scope": [
+      "exactly 1 User",
+      "exactly 1 WorkoutDay",
+      "exactly 1 PlannedExercise",
+      "exactly 2 WorkoutSet"
+    ],
+    "source": "run showRepeatedExercise for 6 but 4 Int, exactly 1 User,\n  exactly 1 WorkoutDay, exactly 1 PlannedExercise, exactly 2 WorkoutSet"
+  },
+  {
+    "folder": "static_01",
+    "command": "showWorkoutAndMeal",
+    "type": "run",
+    "result": "SAT",
+    "expect": 1,
+    "solutions": 3,
+    "solver": "sat4j",
+    "bitwidth": 4,
+    "maxSteps": -1,
+    "scope": [
+      "exactly 1 User",
+      "exactly 1 WorkoutDay",
+      "exactly 2 PlannedExercise",
+      "exactly 2 Exercise",
+      "exactly 1 WorkoutSet"
+    ],
+    "source": "run showWorkoutAndMeal for 6 but 4 Int, exactly 1 User,\n  exactly 1 WorkoutDay, exactly 2 PlannedExercise, exactly 2 Exercise,\n  exactly 1 WorkoutSet"
+  },
+  {
+    "folder": "static_02",
+    "command": "UniqueSetOwner",
+    "type": "check",
+    "result": "UNSAT",
+    "expect": 0,
+    "solutions": 0,
+    "solver": "sat4j",
+    "bitwidth": 4,
+    "maxSteps": -1,
+    "scope": null,
+    "source": "check UniqueSetOwner for 6 but 4 Int"
+  },
+  {
+    "folder": "static_03",
+    "command": "CompletedHasValidSet",
+    "type": "check",
+    "result": "UNSAT",
+    "expect": 0,
+    "solutions": 0,
+    "solver": "sat4j",
+    "bitwidth": 4,
+    "maxSteps": -1,
+    "scope": null,
+    "source": "check CompletedHasValidSet for 6 but 4 Int"
+  },
+  {
+    "folder": "static_04",
+    "command": "NoRepeatedExercisePerWorkout",
+    "type": "check",
+    "result": "SAT",
+    "expect": 1,
+    "solutions": 3,
+    "solver": "sat4j",
+    "bitwidth": 4,
+    "maxSteps": -1,
+    "scope": [
+      "exactly 1 Workout",
+      "exactly 2 WorkoutSet",
+      "exactly 1 Exercise"
+    ],
+    "source": "check NoRepeatedExercisePerWorkout for 6 but 4 Int,\n  exactly 1 Workout, exactly 2 WorkoutSet, exactly 1 Exercise"
+  },
+  {
+    "folder": "dynamic_00_verified",
+    "command": "Safety",
+    "type": "check",
+    "result": "UNSAT",
+    "expect": 0,
+    "solutions": 0,
+    "solver": "glucose",
+    "bitwidth": 3,
+    "maxSteps": 6,
+    "scope": [
+      "exactly 2 Workout",
+      "exactly 2 WorkoutSet",
+      "exactly 1 WorkoutDay",
+      "exactly 1 Exercise"
+    ],
+    "source": "check Safety for 3 but exactly 2 Workout, exactly 2 WorkoutSet,\n  exactly 1 WorkoutDay, exactly 1 Exercise, 3 Int, 6 steps"
+  },
+  {
+    "folder": "dynamic_01_verified",
+    "command": "TerminalIsStable",
+    "type": "check",
+    "result": "UNSAT",
+    "expect": 0,
+    "solutions": 0,
+    "solver": "glucose",
+    "bitwidth": 4,
+    "maxSteps": 8,
+    "scope": [
+      "exactly 1 Workout",
+      "exactly 2 WorkoutSet",
+      "exactly 1 WorkoutDay",
+      "exactly 1 Exercise"
+    ],
+    "source": "check TerminalIsStable for 2 but exactly 1 Workout, exactly 2 WorkoutSet,\n  exactly 1 WorkoutDay, exactly 1 Exercise, 4 Int, 8 steps"
+  },
+  {
+    "folder": "dynamic_02_verified",
+    "command": "ReachPlanned",
+    "type": "run",
+    "result": "SAT",
+    "expect": 1,
+    "solutions": 1,
+    "solver": "glucose",
+    "bitwidth": 4,
+    "maxSteps": 8,
+    "scope": [
+      "exactly 1 Workout",
+      "exactly 2 WorkoutSet",
+      "exactly 1 WorkoutDay",
+      "exactly 1 Exercise"
+    ],
+    "source": "run ReachPlanned for 2 but exactly 1 Workout, exactly 2 WorkoutSet,\n  exactly 1 WorkoutDay, exactly 1 Exercise, 4 Int, 8 steps"
+  },
+  {
+    "folder": "dynamic_03_verified",
+    "command": "ReachAwaitingFirstSet",
+    "type": "run",
+    "result": "SAT",
+    "expect": 1,
+    "solutions": 1,
+    "solver": "glucose",
+    "bitwidth": 4,
+    "maxSteps": 8,
+    "scope": [
+      "exactly 1 Workout",
+      "exactly 2 WorkoutSet",
+      "exactly 1 WorkoutDay",
+      "exactly 1 Exercise"
+    ],
+    "source": "run ReachAwaitingFirstSet for 2 but exactly 1 Workout, exactly 2 WorkoutSet,\n  exactly 1 WorkoutDay, exactly 1 Exercise, 4 Int, 8 steps"
+  },
+  {
+    "folder": "dynamic_04_verified",
+    "command": "ReachRecordingSets",
+    "type": "run",
+    "result": "SAT",
+    "expect": 1,
+    "solutions": 1,
+    "solver": "glucose",
+    "bitwidth": 4,
+    "maxSteps": 8,
+    "scope": [
+      "exactly 1 Workout",
+      "exactly 2 WorkoutSet",
+      "exactly 1 WorkoutDay",
+      "exactly 1 Exercise"
+    ],
+    "source": "run ReachRecordingSets for 2 but exactly 1 Workout, exactly 2 WorkoutSet,\n  exactly 1 WorkoutDay, exactly 1 Exercise, 4 Int, 8 steps"
+  },
+  {
+    "folder": "dynamic_05_verified",
+    "command": "ReachPaused",
+    "type": "run",
+    "result": "SAT",
+    "expect": 1,
+    "solutions": 1,
+    "solver": "glucose",
+    "bitwidth": 4,
+    "maxSteps": 8,
+    "scope": [
+      "exactly 1 Workout",
+      "exactly 2 WorkoutSet",
+      "exactly 1 WorkoutDay",
+      "exactly 1 Exercise"
+    ],
+    "source": "run ReachPaused for 2 but exactly 1 Workout, exactly 2 WorkoutSet,\n  exactly 1 WorkoutDay, exactly 1 Exercise, 4 Int, 8 steps"
+  },
+  {
+    "folder": "dynamic_06_verified",
+    "command": "ReachCompleted",
+    "type": "run",
+    "result": "SAT",
+    "expect": 1,
+    "solutions": 1,
+    "solver": "glucose",
+    "bitwidth": 4,
+    "maxSteps": 8,
+    "scope": [
+      "exactly 1 Workout",
+      "exactly 2 WorkoutSet",
+      "exactly 1 WorkoutDay",
+      "exactly 1 Exercise"
+    ],
+    "source": "run ReachCompleted for 2 but exactly 1 Workout, exactly 2 WorkoutSet,\n  exactly 1 WorkoutDay, exactly 1 Exercise, 4 Int, 8 steps"
+  },
+  {
+    "folder": "dynamic_07_verified",
+    "command": "ReachCancelled",
+    "type": "run",
+    "result": "SAT",
+    "expect": 1,
+    "solutions": 1,
+    "solver": "glucose",
+    "bitwidth": 4,
+    "maxSteps": 8,
+    "scope": [
+      "exactly 1 Workout",
+      "exactly 2 WorkoutSet",
+      "exactly 1 WorkoutDay",
+      "exactly 1 Exercise"
+    ],
+    "source": "run ReachCancelled for 2 but exactly 1 Workout, exactly 2 WorkoutSet,\n  exactly 1 WorkoutDay, exactly 1 Exercise, 4 Int, 8 steps"
+  },
+  {
+    "folder": "dynamic_08_verified",
+    "command": "FullScenario",
+    "type": "run",
+    "result": "SAT",
+    "expect": 1,
+    "solutions": 1,
+    "solver": "glucose",
+    "bitwidth": 4,
+    "maxSteps": 8,
+    "scope": [
+      "exactly 1 Workout",
+      "exactly 2 WorkoutSet",
+      "exactly 1 WorkoutDay",
+      "exactly 1 Exercise"
+    ],
+    "source": "run FullScenario for 2 but exactly 1 Workout, exactly 2 WorkoutSet,\n  exactly 1 WorkoutDay, exactly 1 Exercise, 4 Int, 8 steps"
+  },
+  {
+    "folder": "dynamic_09_verified",
+    "command": "EventuallyTerminal",
+    "type": "check",
+    "result": "SAT",
+    "expect": 1,
+    "solutions": 1,
+    "solver": "glucose",
+    "bitwidth": 4,
+    "maxSteps": 8,
+    "scope": [
+      "exactly 1 Workout",
+      "exactly 2 WorkoutSet",
+      "exactly 1 WorkoutDay",
+      "exactly 1 Exercise"
+    ],
+    "source": "check EventuallyTerminal for 2 but exactly 1 Workout, exactly 2 WorkoutSet,\n  exactly 1 WorkoutDay, exactly 1 Exercise, 4 Int, 8 steps"
+  },
+  {
+    "folder": "dynamic_10_verified",
+    "command": "EventuallyTerminalWithFairness",
+    "type": "check",
+    "result": "UNSAT",
+    "expect": 0,
+    "solutions": 0,
+    "solver": "glucose",
+    "bitwidth": 4,
+    "maxSteps": 8,
+    "scope": [
+      "exactly 1 Workout",
+      "exactly 2 WorkoutSet",
+      "exactly 1 WorkoutDay",
+      "exactly 1 Exercise"
+    ],
+    "source": "check EventuallyTerminalWithFairness for 2 but exactly 1 Workout, exactly 2 WorkoutSet,\n  exactly 1 WorkoutDay, exactly 1 Exercise, 4 Int, 8 steps"
+  },
+  {
+    "folder": "dynamic_11_verified",
+    "command": "FairCompletedWitness",
+    "type": "run",
+    "result": "SAT",
+    "expect": 1,
+    "solutions": 1,
+    "solver": "glucose",
+    "bitwidth": 4,
+    "maxSteps": 8,
+    "scope": [
+      "exactly 1 Workout",
+      "exactly 2 WorkoutSet",
+      "exactly 1 WorkoutDay",
+      "exactly 1 Exercise"
+    ],
+    "source": "run FairCompletedWitness for 2 but exactly 1 Workout, exactly 2 WorkoutSet,\n  exactly 1 WorkoutDay, exactly 1 Exercise, 4 Int, 8 steps"
+  },
+  {
+    "folder": "mutation_verified",
+    "command": "Safety",
+    "type": "check",
+    "result": "SAT",
+    "expect": 1,
+    "solutions": 1,
+    "solver": "glucose",
+    "bitwidth": 3,
+    "maxSteps": 6,
+    "scope": [
+      "exactly 2 Workout",
+      "exactly 2 WorkoutSet",
+      "exactly 1 WorkoutDay",
+      "exactly 1 Exercise"
+    ],
+    "source": "check Safety for 3 but exactly 2 Workout, exactly 2 WorkoutSet,\n  exactly 1 WorkoutDay, exactly 1 Exercise, 3 Int, 6 steps"
+  }
+]

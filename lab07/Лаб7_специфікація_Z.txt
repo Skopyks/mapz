@@ -1,0 +1,170 @@
+Лабораторна робота №7. Фітнес-помічник
+Фрагмент: життєвий цикл Workout і додавання WorkoutSet.
+Z-специфікація, текстовий запис схем.
+
+ПОЗНАЧЕННЯ І МЕЖІ
+Схему записано як «Name == [ declarations | predicates ]».
+Рядки предикатів у схемі поєднуються кон'юнкцією.
+ΔTraining включає Training і Training'; ΞTraining додатково задає
+рівність усіх семи змінних стану до і після операції.
+⊕ — перевизначення функції; ↦ — пара; ⇸ — часткова функція;
+ℱ — скінченна множина; dom/ran — область визначення/множина значень.
+Усі функції стану скінченні (це окремо задано інваріантом I1).
+Застосування f x використовуємо лише для x ∈ dom f.
+
+Не моделюються авторизація, час, дати, назви та зміни каталогу.
+Зареєстрований день — уже валідований і незмінний знімок WorkoutDay.
+Його allowed містить вправи, дозволені для виконання.
+Вагу кодуємо цілим числом грамів: loadGrams = 1000 × weightKg.
+Це уточнення точності до 0,001 кг; значення поза сіткою не округлюються
+неявно. Вхідний адаптер має відхилити їх або окремо узгодити округлення.
+Повтори — цілі числа. Мінімум MIN_REPS = 1.
+
+ТИПИ
+[WORKOUT, SETID, EXERCISE, DAY]
+STATUS ::= Planned | InProgress | Paused | Completed | Cancelled
+REPORT ::= ok | unknownWorkout | wrongState
+
+АКСІОМАТИЧНЕ ВИЗНАЧЕННЯ
+[ MIN_REPS : ℕ₁ | MIN_REPS = 1 ]
+
+СТАН
+Training == [
+  status : WORKOUT ⇸ STATUS;
+  basedOn : WORKOUT ⇸ DAY;
+  allowed : DAY ⇸ ℱ EXERCISE;
+  owner : SETID ⇸ WORKOUT;
+  exercise : SETID ⇸ EXERCISE;
+  reps : SETID ⇸ ℕ;
+  loadGrams : SETID ⇸ ℕ
+|
+  dom status ∈ ℱ WORKOUT ∧ dom allowed ∈ ℱ DAY ∧ dom owner ∈ ℱ SETID;     -- I1
+  dom basedOn = dom status;                                          -- I2
+  ran basedOn ⊆ dom allowed;                                         -- I3
+  ∀ d : dom allowed • allowed d ≠ ∅;                                 -- I4
+  ran owner ⊆ dom status;                                            -- I5
+  dom exercise = dom owner ∧ dom reps = dom owner
+    ∧ dom loadGrams = dom owner;                                     -- I6
+  ∀ s : dom owner • reps s ≥ MIN_REPS;                               -- I7
+  ∀ s : dom owner • exercise s ∈ allowed (basedOn (owner s));         -- I8
+  ∀ w : dom status • status w = Planned ⇒ w ∉ ran owner;              -- I9
+  ∀ w : dom status • status w = Completed ⇒ w ∈ ran owner             -- I10
+]
+
+owner є частковою функцією: кожен підхід має рівно одного власника
+в межах dom owner. Це НЕ ін'єкція: тренування може мати багато підходів.
+Кожне тренування має рівно один день завдяки функції basedOn та I2.
+Невід'ємність ваги виражена типом ℕ, а не додатковим предикатом.
+
+ПОЧАТКОВИЙ СТАН
+InitTraining == [ Training' |
+  status' = ∅ ∧ basedOn' = ∅ ∧ allowed' = ∅ ∧ owner' = ∅
+    ∧ exercise' = ∅ ∧ reps' = ∅ ∧ loadGrams' = ∅
+]
+
+ОПЕРАЦІЇ ПІДГОТОВКИ
+RegisterDay == [ ΔTraining; d? : DAY; es? : ℱ EXERCISE |
+  d? ∉ dom allowed ∧ es? ≠ ∅;
+  allowed' = allowed ∪ {d? ↦ es?};
+  status' = status ∧ basedOn' = basedOn ∧ owner' = owner
+    ∧ exercise' = exercise ∧ reps' = reps ∧ loadGrams' = loadGrams
+]
+
+PlanWorkout == [ ΔTraining; w? : WORKOUT; d? : DAY |
+  w? ∉ dom status ∧ d? ∈ dom allowed;
+  status' = status ∪ {w? ↦ Planned};
+  basedOn' = basedOn ∪ {w? ↦ d?};
+  allowed' = allowed ∧ owner' = owner ∧ exercise' = exercise
+    ∧ reps' = reps ∧ loadGrams' = loadGrams
+]
+
+ОПЕРАЦІЇ ЖИТТЄВОГО ЦИКЛУ
+Start == [ ΔTraining; w? : WORKOUT |
+  w? ∈ dom status;
+  status w? = Planned;
+  status' = status ⊕ {w? ↦ InProgress};
+  basedOn' = basedOn ∧ allowed' = allowed ∧ owner' = owner
+    ∧ exercise' = exercise ∧ reps' = reps ∧ loadGrams' = loadGrams
+]
+
+AddSet == [ ΔTraining; w? : WORKOUT; s? : SETID;
+  e? : EXERCISE; r? : ℤ; g? : ℤ |
+  w? ∈ dom status;
+  status w? = InProgress;
+  s? ∉ dom owner;
+  e? ∈ allowed (basedOn w?);
+  r? ≥ MIN_REPS ∧ g? ≥ 0;
+  owner' = owner ∪ {s? ↦ w?};
+  exercise' = exercise ∪ {s? ↦ e?};
+  reps' = reps ∪ {s? ↦ r?};
+  loadGrams' = loadGrams ∪ {s? ↦ g?};
+  status' = status ∧ basedOn' = basedOn ∧ allowed' = allowed
+]
+
+Pause == [ ΔTraining; w? : WORKOUT |
+  w? ∈ dom status;
+  status w? = InProgress;
+  status' = status ⊕ {w? ↦ Paused};
+  basedOn' = basedOn ∧ allowed' = allowed ∧ owner' = owner
+    ∧ exercise' = exercise ∧ reps' = reps ∧ loadGrams' = loadGrams
+]
+
+Resume == [ ΔTraining; w? : WORKOUT |
+  w? ∈ dom status;
+  status w? = Paused;
+  status' = status ⊕ {w? ↦ InProgress};
+  basedOn' = basedOn ∧ allowed' = allowed ∧ owner' = owner
+    ∧ exercise' = exercise ∧ reps' = reps ∧ loadGrams' = loadGrams
+]
+
+Complete == [ ΔTraining; w? : WORKOUT |
+  w? ∈ dom status;
+  status w? = InProgress ∧ w? ∈ ran owner;
+  status' = status ⊕ {w? ↦ Completed};
+  basedOn' = basedOn ∧ allowed' = allowed ∧ owner' = owner
+    ∧ exercise' = exercise ∧ reps' = reps ∧ loadGrams' = loadGrams
+]
+
+Cancel == [ ΔTraining; w? : WORKOUT |
+  w? ∈ dom status;
+  status w? ∈ {Planned, InProgress, Paused};
+  status' = status ⊕ {w? ↦ Cancelled};
+  basedOn' = basedOn ∧ allowed' = allowed ∧ owner' = owner
+    ∧ exercise' = exercise ∧ reps' = reps ∧ loadGrams' = loadGrams
+]
+
+ЗАПИТ БЕЗ ЗМІНИ СТАНУ
+SetsOf == [ ΞTraining; w? : WORKOUT; ss! : ℱ SETID |
+  w? ∈ dom status;
+  ss! = {s : dom owner | owner s = w?}
+]
+
+ПОВНА ОПЕРАЦІЯ START
+Success == [ result! : REPORT | result! = ok ]
+
+UnknownWorkout == [ ΞTraining; w? : WORKOUT; result! : REPORT |
+  w? ∉ dom status;
+  result! = unknownWorkout
+]
+
+WrongState == [ ΞTraining; w? : WORKOUT; result! : REPORT |
+  w? ∈ dom status;
+  status w? ≠ Planned;
+  result! = wrongState
+]
+
+StartTotal == (Start ∧ Success) ∨ UnknownWorkout ∨ WrongState
+
+Для кожного Training і кожного w? рівно одна гілка застосовна:
+невідомий id; відомий id у Planned; відомий id в іншому стані.
+Обидві помилки зберігають усі дані завдяки ΞTraining.
+
+ВІДПОВІДНІСТЬ ІЄРАРХІЇ СТАНІВ
+У InProgress підстан виводиться з даних:
+  w ∉ ran owner  ⇒ AwaitingFirstSet;
+  w ∈ ran owner  ⇒ RecordingSets.
+Pause/Resume не змінюють owner, тому відновлюють попередній підстан.
+Це коректно саме для цього фрагмента: видалення підходів під час паузи
+не передбачене. Після першого AddSet підстан стає RecordingSets;
+подальші AddSet його не змінюють. Completed та Cancelled не мають
+вихідних операцій зміни стану або підходів.

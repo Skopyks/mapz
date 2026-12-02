@@ -1,0 +1,128 @@
+-- Lab 07. Fitness Assistant: Workout / WorkoutSet.
+-- Weight is an exact integer number of grams, not a floating-point value.
+-- Registered days are immutable, prevalidated snapshots of WorkoutDay.
+-- Implicit operations specify contracts; they are not executable bodies.
+
+types
+  WorkoutId = token;
+  SetId = token;
+  ExerciseId = token;
+  DayId = token;
+
+  Status = <Planned> | <InProgress> | <Paused> | <Completed> | <Cancelled>;
+  Report = <Ok> | <UnknownWorkout> | <WrongState>;
+
+  Repetitions = nat
+  inv r == r >= MIN_REPS;
+
+  WeightGrams = nat;
+
+values
+  MIN_REPS : nat1 = 1;
+
+state Training of
+  status : map WorkoutId to Status
+  basedOn : map WorkoutId to DayId
+  allowed : map DayId to set of ExerciseId
+  owner : map SetId to WorkoutId
+  exercise : map SetId to ExerciseId
+  reps : map SetId to Repetitions
+  loadGrams : map SetId to WeightGrams
+inv mk_Training(st, bo, al, ow, ex, rp, lg) ==
+  dom bo = dom st
+  and rng bo subset dom al
+  and (forall d in set dom al & al(d) <> {})
+  and rng ow subset dom st
+  and dom ex = dom ow
+  and dom rp = dom ow
+  and dom lg = dom ow
+  and (forall s in set dom ow & rp(s) >= MIN_REPS)
+  and (forall s in set dom ow & ex(s) in set al(bo(ow(s))))
+  and (forall w in set dom st & st(w) = <Planned> => w not in set rng ow)
+  and (forall w in set dom st & st(w) = <Completed> => w in set rng ow)
+init t == t = mk_Training({|->}, {|->}, {|->}, {|->}, {|->}, {|->}, {|->})
+end
+
+functions
+  -- Explicit, pure function corresponding to the Z query SetsOf.
+  OwnedSets : WorkoutId * map SetId to WorkoutId -> set of SetId
+  OwnedSets(w, ow) == {s | s in set dom ow & ow(s) = w};
+
+  -- Implicit function: choose any existing set with maximal repetitions.
+  -- Ties are allowed; this is a derived query, not a new domain method.
+  MostRepetitions(ss : set of SetId, rp : map SetId to Repetitions) s : SetId
+  pre ss <> {} and ss subset dom rp
+  post s in set ss and (forall t in set ss & rp(t) <= rp(s));
+
+operations
+  RegisterDay(d : DayId, es : set of ExerciseId)
+  ext wr allowed : map DayId to set of ExerciseId
+  pre d not in set dom allowed and es <> {}
+  post allowed = allowed~ munion {d |-> es};
+
+  PlanWorkout(w : WorkoutId, d : DayId)
+  ext wr status : map WorkoutId to Status
+      wr basedOn : map WorkoutId to DayId
+      rd allowed : map DayId to set of ExerciseId
+  pre w not in set dom status and d in set dom allowed
+  post status = status~ munion {w |-> <Planned>}
+       and basedOn = basedOn~ munion {w |-> d};
+
+  Start(w : WorkoutId)
+  ext wr status : map WorkoutId to Status
+  pre w in set dom status and status(w) = <Planned>
+  post status = status~ ++ {w |-> <InProgress>};
+
+  AddSet(w : WorkoutId, s : SetId, e : ExerciseId, r : int, g : int)
+  ext rd status : map WorkoutId to Status
+      rd basedOn : map WorkoutId to DayId
+      rd allowed : map DayId to set of ExerciseId
+      wr owner : map SetId to WorkoutId
+      wr exercise : map SetId to ExerciseId
+      wr reps : map SetId to Repetitions
+      wr loadGrams : map SetId to WeightGrams
+  pre w in set dom status
+      and status(w) = <InProgress>
+      and s not in set dom owner
+      and e in set allowed(basedOn(w))
+      and r >= MIN_REPS and g >= 0
+  post owner = owner~ munion {s |-> w}
+       and exercise = exercise~ munion {s |-> e}
+       and reps = reps~ munion {s |-> r}
+       and loadGrams = loadGrams~ munion {s |-> g};
+
+  Pause(w : WorkoutId)
+  ext wr status : map WorkoutId to Status
+  pre w in set dom status and status(w) = <InProgress>
+  post status = status~ ++ {w |-> <Paused>};
+
+  Resume(w : WorkoutId)
+  ext wr status : map WorkoutId to Status
+  pre w in set dom status and status(w) = <Paused>
+  post status = status~ ++ {w |-> <InProgress>};
+
+  Complete(w : WorkoutId)
+  ext wr status : map WorkoutId to Status
+      rd owner : map SetId to WorkoutId
+  pre w in set dom status and status(w) = <InProgress> and w in set rng owner
+  post status = status~ ++ {w |-> <Completed>};
+
+  Cancel(w : WorkoutId)
+  ext wr status : map WorkoutId to Status
+  pre w in set dom status and status(w) in set {<Planned>, <InProgress>, <Paused>}
+  post status = status~ ++ {w |-> <Cancelled>};
+
+  SetsOf(w : WorkoutId) ss : set of SetId
+  ext rd status : map WorkoutId to Status
+      rd owner : map SetId to WorkoutId
+  pre w in set dom status
+  post ss = OwnedSets(w, owner);
+
+  StartTotal(w : WorkoutId) result : Report
+  ext wr status : map WorkoutId to Status
+  pre true
+  post if w not in set dom status~
+       then result = <UnknownWorkout> and status = status~
+       elseif status~(w) <> <Planned>
+       then result = <WrongState> and status = status~
+       else result = <Ok> and status = status~ ++ {w |-> <InProgress>};

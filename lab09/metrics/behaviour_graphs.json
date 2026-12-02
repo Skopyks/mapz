@@ -1,0 +1,884 @@
+{
+  "activity": {
+    "nodes": [
+      {
+        "id": "Start",
+        "type": "initial"
+      },
+      {
+        "id": "Exit",
+        "type": "analysis_exit"
+      },
+      {
+        "id": "FlowEnd",
+        "type": "flow_final"
+      },
+      {
+        "id": "A01",
+        "type": "action"
+      },
+      {
+        "id": "A02",
+        "type": "action"
+      },
+      {
+        "id": "A03",
+        "type": "action"
+      },
+      {
+        "id": "A04",
+        "type": "action"
+      },
+      {
+        "id": "A05",
+        "type": "action"
+      },
+      {
+        "id": "A06",
+        "type": "action"
+      },
+      {
+        "id": "A07",
+        "type": "action"
+      },
+      {
+        "id": "A08",
+        "type": "action"
+      },
+      {
+        "id": "A09",
+        "type": "action"
+      },
+      {
+        "id": "A10",
+        "type": "action"
+      },
+      {
+        "id": "A11",
+        "type": "action"
+      },
+      {
+        "id": "A12",
+        "type": "action"
+      },
+      {
+        "id": "A13",
+        "type": "action"
+      },
+      {
+        "id": "A14",
+        "type": "action"
+      },
+      {
+        "id": "A15",
+        "type": "action"
+      },
+      {
+        "id": "A16",
+        "type": "action"
+      },
+      {
+        "id": "A17",
+        "type": "action"
+      },
+      {
+        "id": "A18",
+        "type": "action"
+      },
+      {
+        "id": "A19",
+        "type": "action"
+      },
+      {
+        "id": "A20",
+        "type": "action"
+      },
+      {
+        "id": "A21",
+        "type": "action"
+      },
+      {
+        "id": "A22",
+        "type": "action"
+      },
+      {
+        "id": "A23",
+        "type": "action"
+      },
+      {
+        "id": "A24",
+        "type": "action"
+      },
+      {
+        "id": "A25",
+        "type": "action"
+      },
+      {
+        "id": "A26",
+        "type": "action"
+      },
+      {
+        "id": "A27",
+        "type": "action"
+      },
+      {
+        "id": "A28",
+        "type": "action"
+      },
+      {
+        "id": "A29",
+        "type": "action"
+      },
+      {
+        "id": "A30",
+        "type": "action"
+      },
+      {
+        "id": "A31",
+        "type": "action"
+      },
+      {
+        "id": "A32",
+        "type": "action"
+      },
+      {
+        "id": "A33",
+        "type": "action"
+      },
+      {
+        "id": "A34",
+        "type": "action"
+      },
+      {
+        "id": "D1",
+        "type": "decision"
+      },
+      {
+        "id": "D2",
+        "type": "decision"
+      },
+      {
+        "id": "D3",
+        "type": "decision"
+      },
+      {
+        "id": "D4",
+        "type": "decision"
+      },
+      {
+        "id": "D5",
+        "type": "decision"
+      },
+      {
+        "id": "D6",
+        "type": "decision"
+      },
+      {
+        "id": "D7",
+        "type": "decision"
+      },
+      {
+        "id": "D8",
+        "type": "decision"
+      },
+      {
+        "id": "D9",
+        "type": "decision"
+      },
+      {
+        "id": "F1",
+        "type": "fork"
+      },
+      {
+        "id": "F2",
+        "type": "fork"
+      },
+      {
+        "id": "J1",
+        "type": "join"
+      },
+      {
+        "id": "MRec",
+        "type": "merge"
+      },
+      {
+        "id": "MInput",
+        "type": "merge"
+      },
+      {
+        "id": "MValidation",
+        "type": "merge"
+      },
+      {
+        "id": "MTxn",
+        "type": "merge"
+      }
+    ],
+    "edges": [
+      {
+        "from": "Start",
+        "to": "A01",
+        "label": "",
+        "synthetic": false
+      },
+      {
+        "from": "A01",
+        "to": "A02",
+        "label": "",
+        "synthetic": false
+      },
+      {
+        "from": "A02",
+        "to": "D1",
+        "label": "",
+        "synthetic": false
+      },
+      {
+        "from": "D1",
+        "to": "F1",
+        "label": "yes",
+        "synthetic": false
+      },
+      {
+        "from": "D1",
+        "to": "A03",
+        "label": "no",
+        "synthetic": false
+      },
+      {
+        "from": "A03",
+        "to": "Exit",
+        "label": "stop",
+        "synthetic": false
+      },
+      {
+        "from": "F1",
+        "to": "A04",
+        "label": "",
+        "synthetic": false
+      },
+      {
+        "from": "A04",
+        "to": "J1",
+        "label": "",
+        "synthetic": false
+      },
+      {
+        "from": "F1",
+        "to": "A05",
+        "label": "",
+        "synthetic": false
+      },
+      {
+        "from": "A05",
+        "to": "J1",
+        "label": "",
+        "synthetic": false
+      },
+      {
+        "from": "J1",
+        "to": "A06",
+        "label": "",
+        "synthetic": false
+      },
+      {
+        "from": "A06",
+        "to": "A07",
+        "label": "",
+        "synthetic": false
+      },
+      {
+        "from": "A07",
+        "to": "D2",
+        "label": "",
+        "synthetic": false
+      },
+      {
+        "from": "D2",
+        "to": "A08",
+        "label": "photo",
+        "synthetic": false
+      },
+      {
+        "from": "D2",
+        "to": "A20",
+        "label": "manual",
+        "synthetic": false
+      },
+      {
+        "from": "A08",
+        "to": "A09",
+        "label": "",
+        "synthetic": false
+      },
+      {
+        "from": "A09",
+        "to": "F2",
+        "label": "",
+        "synthetic": false
+      },
+      {
+        "from": "F2",
+        "to": "A10",
+        "label": "",
+        "synthetic": false
+      },
+      {
+        "from": "A10",
+        "to": "A11",
+        "label": "",
+        "synthetic": false
+      },
+      {
+        "from": "A11",
+        "to": "A12",
+        "label": "",
+        "synthetic": false
+      },
+      {
+        "from": "A12",
+        "to": "FlowEnd",
+        "label": "",
+        "synthetic": false
+      },
+      {
+        "from": "FlowEnd",
+        "to": "Exit",
+        "label": "analysis-only exit normalization",
+        "synthetic": true
+      },
+      {
+        "from": "F2",
+        "to": "A13",
+        "label": "",
+        "synthetic": false
+      },
+      {
+        "from": "A13",
+        "to": "D3",
+        "label": "",
+        "synthetic": false
+      },
+      {
+        "from": "D3",
+        "to": "A14",
+        "label": "success",
+        "synthetic": false
+      },
+      {
+        "from": "A14",
+        "to": "A15",
+        "label": "",
+        "synthetic": false
+      },
+      {
+        "from": "A15",
+        "to": "A16",
+        "label": "",
+        "synthetic": false
+      },
+      {
+        "from": "A16",
+        "to": "MRec",
+        "label": "",
+        "synthetic": false
+      },
+      {
+        "from": "D3",
+        "to": "A17",
+        "label": "failure",
+        "synthetic": false
+      },
+      {
+        "from": "A17",
+        "to": "A18",
+        "label": "",
+        "synthetic": false
+      },
+      {
+        "from": "A18",
+        "to": "A19",
+        "label": "",
+        "synthetic": false
+      },
+      {
+        "from": "A19",
+        "to": "MRec",
+        "label": "",
+        "synthetic": false
+      },
+      {
+        "from": "MRec",
+        "to": "MInput",
+        "label": "",
+        "synthetic": false
+      },
+      {
+        "from": "A20",
+        "to": "A21",
+        "label": "",
+        "synthetic": false
+      },
+      {
+        "from": "A21",
+        "to": "MInput",
+        "label": "",
+        "synthetic": false
+      },
+      {
+        "from": "MInput",
+        "to": "A22",
+        "label": "",
+        "synthetic": false
+      },
+      {
+        "from": "A22",
+        "to": "D4",
+        "label": "",
+        "synthetic": false
+      },
+      {
+        "from": "D4",
+        "to": "A23",
+        "label": "cancel",
+        "synthetic": false
+      },
+      {
+        "from": "A23",
+        "to": "Exit",
+        "label": "stop",
+        "synthetic": false
+      },
+      {
+        "from": "D4",
+        "to": "A24",
+        "label": "save",
+        "synthetic": false
+      },
+      {
+        "from": "A24",
+        "to": "D5",
+        "label": "",
+        "synthetic": false
+      },
+      {
+        "from": "D5",
+        "to": "A25",
+        "label": "invalid",
+        "synthetic": false
+      },
+      {
+        "from": "D5",
+        "to": "A26",
+        "label": "valid",
+        "synthetic": false
+      },
+      {
+        "from": "A25",
+        "to": "MValidation",
+        "label": "",
+        "synthetic": false
+      },
+      {
+        "from": "MValidation",
+        "to": "D6",
+        "label": "",
+        "synthetic": false
+      },
+      {
+        "from": "A26",
+        "to": "MValidation",
+        "label": "",
+        "synthetic": false
+      },
+      {
+        "from": "D6",
+        "to": "A07",
+        "label": "repeat",
+        "synthetic": false
+      },
+      {
+        "from": "D6",
+        "to": "A27",
+        "label": "continue",
+        "synthetic": false
+      },
+      {
+        "from": "A27",
+        "to": "A28",
+        "label": "",
+        "synthetic": false
+      },
+      {
+        "from": "A28",
+        "to": "D7",
+        "label": "",
+        "synthetic": false
+      },
+      {
+        "from": "D7",
+        "to": "A29",
+        "label": "success",
+        "synthetic": false
+      },
+      {
+        "from": "D7",
+        "to": "A30",
+        "label": "failure",
+        "synthetic": false
+      },
+      {
+        "from": "A29",
+        "to": "MTxn",
+        "label": "",
+        "synthetic": false
+      },
+      {
+        "from": "A30",
+        "to": "D8",
+        "label": "",
+        "synthetic": false
+      },
+      {
+        "from": "D8",
+        "to": "A31",
+        "label": "retry",
+        "synthetic": false
+      },
+      {
+        "from": "A31",
+        "to": "MTxn",
+        "label": "",
+        "synthetic": false
+      },
+      {
+        "from": "MTxn",
+        "to": "D9",
+        "label": "",
+        "synthetic": false
+      },
+      {
+        "from": "D8",
+        "to": "A32",
+        "label": "abort",
+        "synthetic": false
+      },
+      {
+        "from": "A32",
+        "to": "Exit",
+        "label": "stop",
+        "synthetic": false
+      },
+      {
+        "from": "D9",
+        "to": "A28",
+        "label": "retry",
+        "synthetic": false
+      },
+      {
+        "from": "D9",
+        "to": "A33",
+        "label": "success",
+        "synthetic": false
+      },
+      {
+        "from": "A33",
+        "to": "A34",
+        "label": "",
+        "synthetic": false
+      },
+      {
+        "from": "A34",
+        "to": "Exit",
+        "label": "",
+        "synthetic": false
+      }
+    ],
+    "normalized": {
+      "N": 53,
+      "E": 63,
+      "P": 1,
+      "V": 12,
+      "choiceContributions": [
+        {
+          "id": "D1",
+          "type": "decision",
+          "out": 2
+        },
+        {
+          "id": "D2",
+          "type": "decision",
+          "out": 2
+        },
+        {
+          "id": "D3",
+          "type": "decision",
+          "out": 2
+        },
+        {
+          "id": "D4",
+          "type": "decision",
+          "out": 2
+        },
+        {
+          "id": "D5",
+          "type": "decision",
+          "out": 2
+        },
+        {
+          "id": "D6",
+          "type": "decision",
+          "out": 2
+        },
+        {
+          "id": "D7",
+          "type": "decision",
+          "out": 2
+        },
+        {
+          "id": "D8",
+          "type": "decision",
+          "out": 2
+        },
+        {
+          "id": "D9",
+          "type": "decision",
+          "out": 2
+        },
+        {
+          "id": "F1",
+          "type": "fork",
+          "out": 2
+        },
+        {
+          "id": "F2",
+          "type": "fork",
+          "out": 2
+        }
+      ],
+      "degreeTotal": 63
+    },
+    "raw": {
+      "N": 53,
+      "E": 62,
+      "P": 1,
+      "V": 11,
+      "choiceContributions": [
+        {
+          "id": "D1",
+          "type": "decision",
+          "out": 2
+        },
+        {
+          "id": "D2",
+          "type": "decision",
+          "out": 2
+        },
+        {
+          "id": "D3",
+          "type": "decision",
+          "out": 2
+        },
+        {
+          "id": "D4",
+          "type": "decision",
+          "out": 2
+        },
+        {
+          "id": "D5",
+          "type": "decision",
+          "out": 2
+        },
+        {
+          "id": "D6",
+          "type": "decision",
+          "out": 2
+        },
+        {
+          "id": "D7",
+          "type": "decision",
+          "out": 2
+        },
+        {
+          "id": "D8",
+          "type": "decision",
+          "out": 2
+        },
+        {
+          "id": "D9",
+          "type": "decision",
+          "out": 2
+        },
+        {
+          "id": "F1",
+          "type": "fork",
+          "out": 2
+        },
+        {
+          "id": "F2",
+          "type": "fork",
+          "out": 2
+        }
+      ],
+      "degreeTotal": 62
+    },
+    "decisions": 9,
+    "Vchoices": 10
+  },
+  "state": {
+    "nodes": [
+      {
+        "id": "Start",
+        "type": "initial"
+      },
+      {
+        "id": "Planned",
+        "type": "state"
+      },
+      {
+        "id": "AwaitingFirstSet",
+        "type": "state"
+      },
+      {
+        "id": "RecordingSets",
+        "type": "state"
+      },
+      {
+        "id": "PausedEmpty",
+        "type": "state"
+      },
+      {
+        "id": "PausedRecorded",
+        "type": "state"
+      },
+      {
+        "id": "Completed",
+        "type": "state"
+      },
+      {
+        "id": "Cancelled",
+        "type": "state"
+      },
+      {
+        "id": "Exit",
+        "type": "final"
+      }
+    ],
+    "edges": [
+      {
+        "from": "Start",
+        "to": "Planned",
+        "label": "initial"
+      },
+      {
+        "from": "Planned",
+        "to": "AwaitingFirstSet",
+        "label": "start"
+      },
+      {
+        "from": "Planned",
+        "to": "Cancelled",
+        "label": "cancel"
+      },
+      {
+        "from": "AwaitingFirstSet",
+        "to": "RecordingSets",
+        "label": "addSet"
+      },
+      {
+        "from": "AwaitingFirstSet",
+        "to": "PausedEmpty",
+        "label": "pause"
+      },
+      {
+        "from": "RecordingSets",
+        "to": "PausedRecorded",
+        "label": "pause"
+      },
+      {
+        "from": "PausedEmpty",
+        "to": "AwaitingFirstSet",
+        "label": "resume"
+      },
+      {
+        "from": "PausedRecorded",
+        "to": "RecordingSets",
+        "label": "resume"
+      },
+      {
+        "from": "AwaitingFirstSet",
+        "to": "Cancelled",
+        "label": "cancel"
+      },
+      {
+        "from": "RecordingSets",
+        "to": "Cancelled",
+        "label": "cancel"
+      },
+      {
+        "from": "PausedEmpty",
+        "to": "Cancelled",
+        "label": "cancel"
+      },
+      {
+        "from": "PausedRecorded",
+        "to": "Cancelled",
+        "label": "cancel"
+      },
+      {
+        "from": "RecordingSets",
+        "to": "Completed",
+        "label": "complete"
+      },
+      {
+        "from": "RecordingSets",
+        "to": "RecordingSets",
+        "label": "internal addSet; no exit/entry"
+      },
+      {
+        "from": "Completed",
+        "to": "Exit",
+        "label": "final"
+      },
+      {
+        "from": "Cancelled",
+        "to": "Exit",
+        "label": "final"
+      }
+    ],
+    "stats": {
+      "N": 9,
+      "E": 16,
+      "P": 1,
+      "V": 9,
+      "choiceContributions": [
+        {
+          "id": "Planned",
+          "type": "state",
+          "out": 2
+        },
+        {
+          "id": "AwaitingFirstSet",
+          "type": "state",
+          "out": 3
+        },
+        {
+          "id": "RecordingSets",
+          "type": "state",
+          "out": 4
+        },
+        {
+          "id": "PausedEmpty",
+          "type": "state",
+          "out": 2
+        },
+        {
+          "id": "PausedRecorded",
+          "type": "state",
+          "out": 2
+        }
+      ],
+      "degreeTotal": 16
+    }
+  }
+}
